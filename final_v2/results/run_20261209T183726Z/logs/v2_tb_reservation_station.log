@@ -1,0 +1,20 @@
+PASS: RS reset
+PASS: Ready instruction held while execution unit is busy
+PASS: Held instruction issued after execution unit became available
+PASS: Backpressure test instruction removed correctly
+PASS: Ready instruction dispatched and selected
+PASS: Issued instruction removed from RS
+PASS: Instruction waits for dependent operand
+PASS: CDB woke dependent operand
+PASS: Woken instruction issued and removed
+PASS: Instruction waits for both operands
+PASS: First operand captured, second still pending
+PASS: Both operands captured and instruction became ready
+PASS: Multiple dependent instructions waiting
+PASS: First ready RS entry selected
+PASS: Second ready RS entry selected
+PASS: Both ready entries issued correctly
+--------------------------------
+RESERVATION STATION TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_reservation_station_v2.sv:655: $finish called at 166000 (1ps)

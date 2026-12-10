@@ -1,0 +1,31 @@
+
+----------------------------------------
+TEST 1: ADD
+----------------------------------------
+PASS: Instruction accepted and execution started
+PASS: Execution cycle 1 active
+PASS: No result during execution cycle 1
+PASS: Execution cycle 2 active
+PASS: No result during execution cycle 2
+PASS: Result became available after 3 cycles
+PASS: ALU result = 30
+PASS: ROB tag preserved = 3
+PASS: Execution unit returned to idle
+
+----------------------------------------
+TEST 2: SUB
+----------------------------------------
+PASS: SUB instruction accepted
+PASS: SUB execution cycle 1 active
+PASS: No SUB result during cycle 1
+PASS: SUB execution cycle 2 active
+PASS: No SUB result during cycle 2
+PASS: SUB result became available after 3 cycles
+PASS: SUB result = 42
+PASS: SUB ROB tag preserved = 5
+PASS: Execution unit idle after SUB
+
+========================================
+EXECUTION UNIT TESTBENCH COMPLETE
+========================================
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_execution_unit_opt.sv:410: $finish called at 116000 (1ps)

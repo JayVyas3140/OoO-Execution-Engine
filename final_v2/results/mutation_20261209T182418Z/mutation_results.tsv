@@ -1,0 +1,5 @@
+id	description	applied	result	detected_by
+M1	RAT: commit clears mapping without tag match (older commit kills newer mapping)	yes	KILLED	integrated
+M2	ROB: allocate even when full (overflow)	yes	SURVIVED	-
+M4	RS: CDB wakeup writes wrong operand value	yes	KILLED	integrated
+M9	ROB: committed entry stays busy (duplicate retirement)	yes	SURVIVED	-

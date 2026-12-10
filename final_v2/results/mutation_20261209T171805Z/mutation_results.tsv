@@ -1,0 +1,10 @@
+id	description	applied	result	detected_by
+M1	RAT: commit clears mapping without tag match (older commit kills newer mapping)	NO	-	-
+M2	ROB: allocate even when full (overflow)	yes	SURVIVED	-
+M3	RF: written-mask removed on port 1 (stale data after reset)	yes	KILLED	integrated regfile_unit
+M4	RS: CDB wakeup writes wrong operand value	NO	-	-
+M5	EU: wrong final-cycle compare (latency changes)	yes	KILLED	integrated
+M6	Core: ignore completed-producer bypass (deadlock)	yes	KILLED	integrated
+M7	Core: instr_ready not gated during reset	yes	KILLED	integrated
+M8	RS: age matrix polarity bug (not oldest-first)	yes	KILLED	integrated rs_age
+M9	ROB: committed entry stays busy (duplicate retirement)	yes	SURVIVED	-

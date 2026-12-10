@@ -1,0 +1,7 @@
+target	top	property_scope	bmc_depth	bmc_status	induction_k	induction_status	seconds
+rf	register_file_v2	RF R0/reset	20	PASS(bounded)	4	PROVEN(k-induction)	2
+rat	rat_v2	RAT rename/commit	30	PASS(bounded)	4	PROVEN(k-induction)	7
+rob	reorder_buffer_v2	ROB invariants (CDB env assumed)	30	PASS(bounded)	20	PROVEN(k-induction)	14
+rs	reservation_station_v2	RS issue/alloc/age order	30	INCONCLUSIVE	12	INCONCLUSIVE	693
+rs_age0	reservation_station_v2	RS fixed-priority variant	30	INCONCLUSIVE	12	INCONCLUSIVE	946
+eu	execution_unit_v2	EU latency/accept	30	PASS(bounded)	12	PROVEN(k-induction)	1

@@ -1,0 +1,3 @@
+id	description	applied	result	detected_by
+M2	ROB: allocate even when full (overflow)	yes	KILLED	 unit_reorder_buffer formal_rob
+M9	ROB: committed entry stays busy (duplicate retirement)	yes	KILLED	 formal_rob
