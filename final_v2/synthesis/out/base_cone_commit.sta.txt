@@ -1,0 +1,3 @@
+ABC: WireLoad = "Small"  Gates =   7750 ( 10.2 %)   Cap =  6.0 ff (  5.1 %)   Area =    67820.05 ( 90.5 %)   Delay = 12357.59 ps  (  0.5 %)               
+ABC: WireLoad = "none"  Gates =   7750 ( 10.2 %)   Cap =  5.7 ff ( 12.5 %)   Area =    56843.27 ( 71.0 %)   Delay = 10149.64 ps  (  0.5 %)               
+ABC: Start-point = pi65 (\u.execution.vk_reg [1]).  End-point = po1863 ($auto$rtlil.cc:2609:MuxGate$31185).
