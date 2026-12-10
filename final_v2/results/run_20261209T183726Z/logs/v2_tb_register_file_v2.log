@@ -1,0 +1,3 @@
+PASS: tb_register_file_v2 (72 checks)
+TB_RESULT: PASS
+/mnt/project-files/OoO-Execution-Engine/final_v2/tb/tb_register_file_v2.sv:30: $finish called at 151000 (1ps)

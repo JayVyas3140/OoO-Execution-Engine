@@ -1,0 +1,29 @@
+
+14. Printing statistics.
+
+=== base_cone_commit ===
+
+   Number of wires:               8340
+   Number of wire bits:          11032
+   Number of public wires:         290
+   Number of public wire bits:    2966
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10132
+     $_ANDNOT_                     861
+     $_AND_                         34
+     $_DFFE_PP_                   1024
+     $_DFF_P_                       32
+     $_MUX_                       5521
+     $_NAND_                        43
+     $_NOR_                        194
+     $_NOT_                        516
+     $_ORNOT_                      122
+     $_OR_                         733
+     $_SDFFCE_PN0P_                392
+     $_SDFFE_PP0P_                 195
+     $_SDFF_PP0_                   289
+     $_XNOR_                        39
+     $_XOR_                        137
+

@@ -1,0 +1,12 @@
+##   0:00:00  Solver: z3
+Traceback (most recent call last):
+  File "/usr/bin/yosys-smtbmc", line 454, in <module>
+    smt.write(line)
+    ~~~~~~~~~^^^^^^
+  File "/usr/share/yosys/smtio.py", line 496, in write
+    self.p_write(stmt + "\n", True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/yosys/smtio.py", line 365, in p_write
+    if flush: self.p.stdin.flush()
+              ~~~~~~~~~~~~~~~~~~^^
+BrokenPipeError: [Errno 32] Broken pipe

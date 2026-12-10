@@ -1,0 +1,162 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv /mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv; rename alu gold; read_verilog -sv /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv; rename alu_v2 gate; proc; flatten; opt_clean; miter -equiv -flatten -make_assert gold gate miter; hierarchy -top miter; opt -fast; sat -verify -prove-asserts -timeout 250 miter' --
+
+1. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+Renaming module \alu to \gold.
+
+2. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv' to AST representation.
+Generating RTLIL representation for module `\alu_v2'.
+Successfully finished Verilog frontend.
+Renaming module \alu_v2 to \gate.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$11 in module gate.
+Removed 1 dead cases from process $proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1 in module gold.
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1 in module gold.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$11'.
+     1/1: $1\result[31:0]
+Creating decoders for process `\gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+     1/1: $1\result[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gate.\result' from process `\gate.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$11'.
+No latch inferred for signal `\gold.\result_enable' from process `\gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+No latch inferred for signal `\gold.\result' from process `\gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+No latch inferred for signal `\gold.\result_tag' from process `\gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gate.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$11'.
+Removing empty process `gate.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$11'.
+Found and cleaned up 1 empty switch in `\gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+Removing empty process `gold.$proc$/mnt/project-files/OoO-Execution-Engine/rtl/ALU.sv:0$1'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+<suppressed ~1 debug messages>
+Optimizing module gold.
+<suppressed ~1 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+6. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+6.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+6.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \miter
+
+7.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+<suppressed ~3 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+8.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+8.5. Finished fast OPT passes.
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 22 cells to SAT database.
+Import proof for assert: $auto$miter.cc:242:create_miter_equiv$39 when 1'1.
+
+Solving problem with 4205 variables and 11813 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 6f3959165d, CPU: user 0.04s system 0.01s, MEM: 13.95 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 53% 1x sat (0 sec), 15% 3x opt_expr (0 sec), ...

@@ -1,0 +1,2123 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `
+    read_verilog -sv /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/*.sv /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.sv
+    hierarchy -check -top v2age0_cone_ready 
+    synth -flatten -top v2age0_cone_ready
+    check -assert
+    tee -o /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.generic.stat stat
+    design -save gen
+    dfflegalize -cell $_DFF_P_ x
+    dfflibmap -liberty /tmp/lib/sky130_hd_tt.lib
+    abc -liberty /tmp/lib/sky130_hd_tt.lib -script /mnt/project-files/OoO-Execution-Engine/final_v2/constraints/abc_timing.script -D 3000 
+    opt_clean -purge
+    tee -o /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.tech.stat stat -liberty /tmp/lib/sky130_hd_tt.lib
+    write_verilog -noattr /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.netlist.v
+    design -load gen
+    abc -lut 4
+    tee -o /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.lut4.stat stat
+  ' --
+
+1. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv' to AST representation.
+Generating RTLIL representation for module `\alu_v2'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv' to AST representation.
+Generating RTLIL representation for module `\execution_unit_v2'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/issue_unit_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/issue_unit_v2.sv' to AST representation.
+Generating RTLIL representation for module `\issue_unit_v2'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv' to AST representation.
+Generating RTLIL representation for module `\ooo_core_v2'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv' to AST representation.
+Generating RTLIL representation for module `\rat_v2'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv' to AST representation.
+Generating RTLIL representation for module `\register_file_v2'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv' to AST representation.
+Generating RTLIL representation for module `\reorder_buffer_v2'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv' to AST representation.
+Generating RTLIL representation for module `\reservation_station_v2'.
+Warning: Replacing memory \older with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:140
+Warning: Replacing memory \qk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:123
+Warning: Replacing memory \qj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:122
+Warning: Replacing memory \rob_tag with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:121
+Warning: Replacing memory \opcode with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:120
+Warning: Replacing memory \vk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:113
+Warning: Replacing memory \vj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:109
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.sv
+Parsing SystemVerilog input from `/mnt/project-files/OoO-Execution-Engine/final_v2/synthesis/out/v2age0_cone_ready.sv' to AST representation.
+Generating RTLIL representation for module `\v2age0_cone_ready'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     \ooo_core_v2
+Used module:         \execution_unit_v2
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         \reservation_station_v2
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+Parameter \EXEC_LATENCY = 3
+
+10.2. Executing AST frontend in derive mode using pre-parsed AST for module `\execution_unit_v2'.
+Parameter \EXEC_LATENCY = 3
+Generating RTLIL representation for module `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011'.
+Parameter \AGE_ORDER = 1
+
+10.3. Executing AST frontend in derive mode using pre-parsed AST for module `\reservation_station_v2'.
+Parameter \AGE_ORDER = 1
+Generating RTLIL representation for module `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000001'.
+Warning: Replacing memory \older with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:140
+Warning: Replacing memory \qk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:123
+Warning: Replacing memory \qj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:122
+Warning: Replacing memory \rob_tag with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:121
+Warning: Replacing memory \opcode with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:120
+Warning: Replacing memory \vk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:113
+Warning: Replacing memory \vj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:109
+Parameter \AGE_ORDER = 0
+
+10.4. Executing AST frontend in derive mode using pre-parsed AST for module `\ooo_core_v2'.
+Parameter \AGE_ORDER = 0
+Generating RTLIL representation for module `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000'.
+
+10.5. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         \execution_unit_v2
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         \reservation_station_v2
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+Parameter \EXEC_LATENCY = 3
+Found cached RTLIL representation for module `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011'.
+Parameter \AGE_ORDER = 0
+
+10.6. Executing AST frontend in derive mode using pre-parsed AST for module `\reservation_station_v2'.
+Parameter \AGE_ORDER = 0
+Generating RTLIL representation for module `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000'.
+Warning: Replacing memory \older with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:140
+Warning: Replacing memory \qk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:123
+Warning: Replacing memory \qj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:122
+Warning: Replacing memory \rob_tag with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:121
+Warning: Replacing memory \opcode with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:120
+Warning: Replacing memory \vk with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:113
+Warning: Replacing memory \vj with list of registers. See /mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:109
+
+10.7. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+
+10.8. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+Removing unused module `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000001'.
+Removing unused module `\reservation_station_v2'.
+Removing unused module `\ooo_core_v2'.
+Removing unused module `\execution_unit_v2'.
+Removed 4 unused modules.
+
+11. Executing SYNTH pass.
+
+11.1. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1.1. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+
+11.1.2. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Used module:     $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011
+Used module:             \alu_v2
+Used module:         \issue_unit_v2
+Used module:         $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000
+Used module:         \reorder_buffer_v2
+Used module:         \rat_v2
+Used module:         \register_file_v2
+Removed 0 unused modules.
+
+11.2. Executing PROC pass (convert processes to netlists).
+
+11.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 16 empty switches in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+Found and cleaned up 1 empty switch in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+Cleaned up 17 empty switches.
+
+11.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206 in module reorder_buffer_v2.
+Marked 2 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183 in module reorder_buffer_v2.
+Marked 3 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130 in module register_file_v2.
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104 in module rat_v2.
+Marked 3 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58 in module rat_v2.
+Marked 5 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811 in module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750 in module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Marked 4 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698 in module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Marked 7 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685 in module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493 in module $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.
+Marked 1 switch rules as full_case in process $proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$1 in module alu_v2.
+Removed a total of 0 dead cases.
+
+11.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 78 assignments to connections.
+
+11.2.4. Executing PROC_INIT pass (extract init attributes).
+
+11.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~51 debug messages>
+
+11.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+Creating decoders for process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+     1/51: $2$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$304
+     2/51: $2$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_DATA[4:0]$303
+     3/51: $2$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_ADDR[2:0]$302
+     4/51: $4$lookahead\ready$204[7:0]$305
+     5/51: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$175[7:0]$300
+     6/51: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$174[7:0]$299
+     7/51: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$176[2:0]$301
+     8/51: $3$lookahead\busy$205[7:0]$306
+     9/51: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$172[7:0]$297
+    10/51: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$171[7:0]$296
+    11/51: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$173[2:0]$298
+    12/51: $3$lookahead\ready$204[7:0]$275
+    13/51: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$169[7:0]$273
+    14/51: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$168[7:0]$272
+    15/51: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$170[2:0]$274
+    16/51: $2$lookahead\busy$205[7:0]$276
+    17/51: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$166[7:0]$270
+    18/51: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$165[7:0]$269
+    19/51: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$167[2:0]$271
+    20/51: $2$lookahead\ready$204[7:0]$259
+    21/51: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$163[7:0]$254
+    22/51: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$162[7:0]$253
+    23/51: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$164[2:0]$255
+    24/51: $2$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_EN[31:0]$258
+    25/51: $2$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_DATA[31:0]$257
+    26/51: $2$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_ADDR[2:0]$256
+    27/51: $1$lookahead\ready$204[7:0]$251
+    28/51: $1$lookahead\busy$205[7:0]$252
+    29/51: $1$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$250
+    30/51: $1$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_DATA[4:0]$249
+    31/51: $1$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_ADDR[2:0]$248
+    32/51: $1$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_EN[31:0]$247
+    33/51: $1$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_DATA[31:0]$246
+    34/51: $1$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_ADDR[2:0]$245
+    35/51: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$176[2:0]$244
+    36/51: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$175[7:0]$243
+    37/51: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$174[7:0]$242
+    38/51: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$173[2:0]$241
+    39/51: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$172[7:0]$240
+    40/51: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$171[7:0]$239
+    41/51: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$170[2:0]$238
+    42/51: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$169[7:0]$237
+    43/51: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$168[7:0]$236
+    44/51: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$167[2:0]$235
+    45/51: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$166[7:0]$234
+    46/51: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$165[7:0]$233
+    47/51: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$164[2:0]$232
+    48/51: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$163[7:0]$231
+    49/51: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$162[7:0]$230
+    50/51: $0\tail[3:0]
+    51/51: $0\head[3:0]
+Creating decoders for process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+     1/4: $1\src2_value_out[31:0]
+     2/4: $1\src2_ready_out[0:0]
+     3/4: $1\src1_value_out[31:0]
+     4/4: $1\src1_ready_out[0:0]
+Creating decoders for process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+     1/11: $2$lookahead\written$129[31:0]$152
+     2/11: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$114[31:0]$150
+     3/11: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$113[31:0]$149
+     4/11: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$115[4:0]$151
+     5/11: $1$lookahead\written$129[31:0]$146
+     6/11: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$115[4:0]$145
+     7/11: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$114[31:0]$144
+     8/11: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$113[31:0]$143
+     9/11: $1$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_EN[31:0]$142
+    10/11: $1$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_DATA[31:0]$141
+    11/11: $1$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_ADDR[4:0]$140
+Creating decoders for process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+     1/3: $1$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$112
+     2/3: $1$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_DATA[2:0]$111
+     3/3: $1$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_ADDR[4:0]$110
+Creating decoders for process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+     1/15: $3$lookahead\mapping_valid$57[31:0]$94
+     2/15: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$50[31:0]$92
+     3/15: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$49[31:0]$91
+     4/15: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$51[4:0]$93
+     5/15: $2$lookahead\mapping_valid$57[31:0]$81
+     6/15: $2$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$47[31:0]$79
+     7/15: $2$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$46[31:0]$78
+     8/15: $2$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$48[4:0]$80
+     9/15: $1$lookahead\mapping_valid$57[31:0]$72
+    10/15: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$51[4:0]$71
+    11/15: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$50[31:0]$70
+    12/15: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$49[31:0]$69
+    13/15: $1$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$48[4:0]$68
+    14/15: $1$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$47[31:0]$67
+    15/15: $1$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$46[31:0]$66
+Creating decoders for process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+     1/22: $5\gj[31:0]
+     2/22: $0\older[3][3:0] [3]
+     3/22: $0\older[3][3:0] [2]
+     4/22: $0\older[2][3:0] [3]
+     5/22: $0\older[2][3:0] [2]
+     6/22: $0\older[3][3:0] [1]
+     7/22: $0\older[2][3:0] [1]
+     8/22: $0\older[1][3:0] [3]
+     9/22: $0\older[1][3:0] [2]
+    10/22: $0\older[1][3:0] [1]
+    11/22: $0\older[3][3:0] [0]
+    12/22: $0\older[2][3:0] [0]
+    13/22: $0\older[1][3:0] [0]
+    14/22: $0\older[0][3:0] [3]
+    15/22: $0\older[0][3:0] [2]
+    16/22: $0\older[0][3:0] [1]
+    17/22: $0\older[0][3:0] [0]
+    18/22: $1\gj[31:0]
+    19/22: $3\gj[31:0]
+    20/22: $4\gj[31:0]
+    21/22: $2\gj[31:0]
+    22/22: $1\gi[31:0]
+Creating decoders for process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+     1/37: $0\busy[3:0] [3]
+     2/37: $0\busy[3:0] [2]
+     3/37: $0\qk_valid[3:0] [2]
+     4/37: $0\qj_valid[3:0] [2]
+     5/37: $0\busy[3:0] [1]
+     6/37: $0\qk_valid[3:0] [1]
+     7/37: $0\qj_valid[3:0] [1]
+     8/37: $0\busy[3:0] [0]
+     9/37: $0\qk_valid[3:0] [0]
+    10/37: $0\qj_valid[3:0] [0]
+    11/37: $0\qk[3][2:0]
+    12/37: $0\qk[2][2:0]
+    13/37: $0\qk[1][2:0]
+    14/37: $0\qk[0][2:0]
+    15/37: $0\qj[3][2:0]
+    16/37: $0\qj[2][2:0]
+    17/37: $0\qj[1][2:0]
+    18/37: $0\qj[0][2:0]
+    19/37: $0\rob_tag[3][2:0]
+    20/37: $0\rob_tag[2][2:0]
+    21/37: $0\rob_tag[1][2:0]
+    22/37: $0\rob_tag[0][2:0]
+    23/37: $0\opcode[3][2:0]
+    24/37: $0\opcode[2][2:0]
+    25/37: $0\opcode[1][2:0]
+    26/37: $0\opcode[0][2:0]
+    27/37: $0\vk[3][31:0]
+    28/37: $0\vk[2][31:0]
+    29/37: $0\vk[1][31:0]
+    30/37: $0\vk[0][31:0]
+    31/37: $0\vj[3][31:0]
+    32/37: $0\vj[2][31:0]
+    33/37: $0\vj[1][31:0]
+    34/37: $0\vj[0][31:0]
+    35/37: $0\qj_valid[3:0] [3]
+    36/37: $1\fi[31:0]
+    37/37: $0\qk_valid[3:0] [3]
+Creating decoders for process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+Creating decoders for process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+     1/8: $4\found_a[0:0]
+     2/8: $4\alloc_sel[3:3]
+     3/8: $3\found_a[0:0]
+     4/8: $3\alloc_sel[2:2]
+     5/8: $2\found_a[0:0]
+     6/8: $2\alloc_sel[1:1]
+     7/8: $1\found_a[0:0]
+     8/8: $1\alloc_sel[0:0]
+Creating decoders for process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+     1/14: $8\found_i[0:0]
+     2/14: $8\issue_sel[3:3]
+     3/14: $7\found_i[0:0]
+     4/14: $7\issue_sel[3:3]
+     5/14: $6\found_i[0:0]
+     6/14: $6\issue_sel[2:2]
+     7/14: $5\found_i[0:0]
+     8/14: $5\issue_sel[2:2]
+     9/14: $4\found_i[0:0]
+    10/14: $4\issue_sel[1:1]
+    11/14: $3\found_i[0:0]
+    12/14: $3\issue_sel[1:1]
+    13/14: $2\found_i[0:0]
+    14/14: $2\issue_sel[0:0]
+Creating decoders for process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+     1/9: $0\result_enable[0:0]
+     2/9: $0\cycle_count[1:0]
+     3/9: $0\rob_tag_reg[2:0]
+     4/9: $0\vk_reg[31:0]
+     5/9: $0\vj_reg[31:0]
+     6/9: $0\opcode_reg[2:0]
+     7/9: $0\busy[0:0]
+     8/9: $0\result_tag[2:0]
+     9/9: $0\result[31:0]
+Creating decoders for process `\alu_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$1'.
+     1/1: $1\result[31:0]
+
+11.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_vj' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_vk' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_qj_valid' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_qk_valid' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_qj' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rs_dispatch_qk' from process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+No latch inferred for signal `\reorder_buffer_v2.\src1_ready_out' from process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+No latch inferred for signal `\reorder_buffer_v2.\src1_value_out' from process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+No latch inferred for signal `\reorder_buffer_v2.\src2_ready_out' from process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+No latch inferred for signal `\reorder_buffer_v2.\src2_value_out' from process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\issue_opcode' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\issue_vj' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\issue_vk' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\issue_rob_tag' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\mi' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\free_vec' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\alloc_sel' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\found_a' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\ai' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\issue_sel' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\found_i' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+No latch inferred for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\si' from process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+No latch inferred for signal `\alu_v2.\result' from process `\alu_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$1'.
+
+11.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\reorder_buffer_v2.\busy' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1688' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.\ready' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1689' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.\head' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1690' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.\tail' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1691' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$162' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1692' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$163' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1693' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:75$164' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1694' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$165' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1695' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$166' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1696' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:78$167' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1697' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$168' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1698' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$169' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1699' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:79$170' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1700' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$171' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1701' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$172' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1702' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:83$173' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1703' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$174' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1704' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$175' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1705' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:84$176' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1706' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_ADDR' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1707' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_DATA' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1708' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\value$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:74$177_EN' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1709' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_ADDR' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1710' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_DATA' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1711' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1712' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$lookahead\ready$204' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1713' with positive edge clock.
+Creating register for signal `\reorder_buffer_v2.$lookahead\busy$205' using process `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+  created $dff cell `$procdff$1714' with positive edge clock.
+Creating register for signal `\register_file_v2.\written' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1715' with positive edge clock.
+Creating register for signal `\register_file_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$113' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1716' with positive edge clock.
+Creating register for signal `\register_file_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$114' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1717' with positive edge clock.
+Creating register for signal `\register_file_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:30$115' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1718' with positive edge clock.
+Creating register for signal `\register_file_v2.$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_ADDR' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1719' with positive edge clock.
+Creating register for signal `\register_file_v2.$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_DATA' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1720' with positive edge clock.
+Creating register for signal `\register_file_v2.$memwr$\registers$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:26$116_EN' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1721' with positive edge clock.
+Creating register for signal `\register_file_v2.$lookahead\written$129' using process `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+  created $dff cell `$procdff$1722' with positive edge clock.
+Creating register for signal `\rat_v2.$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_ADDR' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+  created $dff cell `$procdff$1723' with positive edge clock.
+Creating register for signal `\rat_v2.$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_DATA' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+  created $dff cell `$procdff$1724' with positive edge clock.
+Creating register for signal `\rat_v2.$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+  created $dff cell `$procdff$1725' with positive edge clock.
+Creating register for signal `\rat_v2.\mapping_valid' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1726' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$46' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1727' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$47' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1728' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:35$48' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1729' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$mask$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$49' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1730' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$data$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$50' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1731' with positive edge clock.
+Creating register for signal `\rat_v2.$bitselwrite$sel$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:37$51' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1732' with positive edge clock.
+Creating register for signal `\rat_v2.$lookahead\mapping_valid$57' using process `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+  created $dff cell `$procdff$1733' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\gi' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1734' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\gj' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1735' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\older[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1736' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\older[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1737' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\older[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1738' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\older[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+  created $dff cell `$procdff$1739' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\busy' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1740' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qj_valid' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1741' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qk_valid' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1742' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\fi' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1743' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vj[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1744' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vj[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1745' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vj[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1746' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vj[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1747' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vk[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1748' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vk[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1749' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vk[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1750' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\vk[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1751' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\opcode[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1752' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\opcode[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1753' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\opcode[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1754' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\opcode[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1755' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rob_tag[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1756' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rob_tag[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1757' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rob_tag[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1758' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\rob_tag[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1759' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qj[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1760' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qj[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1761' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qj[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1762' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qj[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1763' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qk[0]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1764' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qk[1]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1765' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qk[2]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1766' with positive edge clock.
+Creating register for signal `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.\qk[3]' using process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+  created $dff cell `$procdff$1767' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\result_enable' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1768' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\result' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1769' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\result_tag' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1770' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\busy' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1771' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\opcode_reg' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1772' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\vj_reg' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1773' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\vk_reg' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1774' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\rob_tag_reg' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1775' with positive edge clock.
+Creating register for signal `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.\cycle_count' using process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+  created $dff cell `$procdff$1776' with positive edge clock.
+
+11.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/ooo_core_v2.sv:0$663'.
+Found and cleaned up 4 empty switches in `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+Removing empty process `reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:66$206'.
+Found and cleaned up 2 empty switches in `\reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+Removing empty process `reorder_buffer_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$183'.
+Found and cleaned up 3 empty switches in `\register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+Removing empty process `register_file_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/register_file_v2.sv:24$130'.
+Found and cleaned up 1 empty switch in `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+Removing empty process `rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:41$104'.
+Found and cleaned up 3 empty switches in `\rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+Removing empty process `rat_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:29$58'.
+Found and cleaned up 5 empty switches in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+Removing empty process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:135$811'.
+Found and cleaned up 17 empty switches in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+Removing empty process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:101$750'.
+Removing empty process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$711'.
+Found and cleaned up 4 empty switches in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+Removing empty process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$698'.
+Found and cleaned up 7 empty switches in `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+Removing empty process `$paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reservation_station_v2.sv:0$685'.
+Found and cleaned up 4 empty switches in `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+Removing empty process `$paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:40$493'.
+Found and cleaned up 1 empty switch in `\alu_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$1'.
+Removing empty process `alu_v2.$proc$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/alu_v2.sv:0$1'.
+Cleaned up 51 empty switches.
+
+11.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+Optimizing module $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+<suppressed ~3 debug messages>
+Optimizing module reorder_buffer_v2.
+Optimizing module register_file_v2.
+<suppressed ~4 debug messages>
+Optimizing module rat_v2.
+Optimizing module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+<suppressed ~31 debug messages>
+Optimizing module issue_unit_v2.
+Optimizing module $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.
+Optimizing module alu_v2.
+<suppressed ~1 debug messages>
+
+11.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\ooo_core_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Deleting now unused module reorder_buffer_v2.
+Deleting now unused module register_file_v2.
+Deleting now unused module rat_v2.
+Deleting now unused module $paramod\reservation_station_v2\AGE_ORDER=s32'00000000000000000000000000000000.
+Deleting now unused module issue_unit_v2.
+Deleting now unused module $paramod\execution_unit_v2\EXEC_LATENCY=s32'00000000000000000000000000000011.
+Deleting now unused module alu_v2.
+<suppressed ~8 debug messages>
+
+11.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~16 debug messages>
+
+11.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 314 unused cells and 964 unused wires.
+<suppressed ~388 debug messages>
+
+11.6. Executing CHECK pass (checking for obvious problems).
+Checking module v2age0_cone_ready...
+Found and reported 0 problems.
+
+11.7. Executing OPT pass (performing simple optimizations).
+
+11.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+11.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u.\rat_unit.$procmux$1120.
+    dead port 1/2 on $mux $flatten\u.\rob.$procmux$817.
+    dead port 1/2 on $mux $flatten\u.\rob.$procmux$823.
+    dead port 1/2 on $mux $flatten\u.\rob.$procmux$829.
+    dead port 1/2 on $mux $flatten\u.\rob.$procmux$835.
+    dead port 1/2 on $mux $flatten\u.\rob.$procmux$859.
+Removed 6 multiplexer ports.
+<suppressed ~60 debug messages>
+
+11.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+    Consolidated identical input bits for $mux cell $flatten\u.\rat_unit.$procmux$1108:
+      Old ports: A=3'000, B=3'111, Y=$flatten\u.\rat_unit.$0$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$107
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\rat_unit.$0$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$107 [0]
+      New connections: $flatten\u.\rat_unit.$0$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$107 [2:1] = { $flatten\u.\rat_unit.$0$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$107 [0] $flatten\u.\rat_unit.$0$memwr$\mapping_tag$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:43$52_EN[2:0]$107 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u.\rob.$procmux$814:
+      Old ports: A=5'00000, B=5'11111, Y=$flatten\u.\rob.$procmux$814_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\u.\rob.$procmux$814_Y [0]
+      New connections: $flatten\u.\rob.$procmux$814_Y [4:1] = { $flatten\u.\rob.$procmux$814_Y [0] $flatten\u.\rob.$procmux$814_Y [0] $flatten\u.\rob.$procmux$814_Y [0] $flatten\u.\rob.$procmux$814_Y [0] }
+  Optimizing cells in module \v2age0_cone_ready.
+    Consolidated identical input bits for $mux cell $flatten\u.\rob.$procmux$976:
+      Old ports: A=$flatten\u.\rob.$2$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$304, B=5'00000, Y=$flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227
+      New ports: A=$flatten\u.\rob.$procmux$814_Y [0], B=1'0, Y=$flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [0]
+      New connections: $flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [4:1] = { $flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [0] $flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [0] $flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [0] $flatten\u.\rob.$0$memwr$\dest$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:85$178_EN[4:0]$227 [0] }
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 3 changes.
+
+11.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+11.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 0 unused cells and 68 unused wires.
+<suppressed ~25 debug messages>
+
+11.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+11.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.7.16. Finished OPT passes. (There is nothing left to do.)
+
+11.8. Executing FSM pass (extract and optimize FSM).
+
+11.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+11.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+11.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+11.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+11.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+11.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+11.9. Executing OPT pass (performing simple optimizations).
+
+11.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+11.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u.\rs.$procdff$1767 ($dff) from module v2age0_cone_ready (D = \u.rob.src2_tag_in, Q = \u.rs.qk[3]).
+Adding EN signal on $flatten\u.\rs.$procdff$1766 ($dff) from module v2age0_cone_ready (D = \u.rob.src2_tag_in, Q = \u.rs.qk[2]).
+Adding EN signal on $flatten\u.\rs.$procdff$1765 ($dff) from module v2age0_cone_ready (D = \u.rob.src2_tag_in, Q = \u.rs.qk[1]).
+Adding EN signal on $flatten\u.\rs.$procdff$1764 ($dff) from module v2age0_cone_ready (D = \u.rob.src2_tag_in, Q = \u.rs.qk[0]).
+Adding EN signal on $flatten\u.\rs.$procdff$1763 ($dff) from module v2age0_cone_ready (D = \u.rob.src1_tag_in, Q = \u.rs.qj[3]).
+Adding EN signal on $flatten\u.\rs.$procdff$1762 ($dff) from module v2age0_cone_ready (D = \u.rob.src1_tag_in, Q = \u.rs.qj[2]).
+Adding EN signal on $flatten\u.\rs.$procdff$1761 ($dff) from module v2age0_cone_ready (D = \u.rob.src1_tag_in, Q = \u.rs.qj[1]).
+Adding EN signal on $flatten\u.\rs.$procdff$1760 ($dff) from module v2age0_cone_ready (D = \u.rob.src1_tag_in, Q = \u.rs.qj[0]).
+Adding EN signal on $flatten\u.\rs.$procdff$1759 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rs.rob_tag[3]).
+Adding EN signal on $flatten\u.\rs.$procdff$1758 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rs.rob_tag[2]).
+Adding EN signal on $flatten\u.\rs.$procdff$1757 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rs.rob_tag[1]).
+Adding EN signal on $flatten\u.\rs.$procdff$1756 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rs.rob_tag[0]).
+Adding SRST signal on $flatten\u.\rs.$procdff$1742 ($dff) from module v2age0_cone_ready (D = { $flatten\u.\rs.$procmux$1565_Y $flatten\u.\rs.$procmux$1363_Y $flatten\u.\rs.$procmux$1384_Y $flatten\u.\rs.$procmux$1405_Y }, Q = \u.rs.qk_valid, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1841 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1405_Y, Q = \u.rs.qk_valid [0]).
+Adding EN signal on $auto$ff.cc:266:slice$1841 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1384_Y, Q = \u.rs.qk_valid [1]).
+Adding EN signal on $auto$ff.cc:266:slice$1841 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1363_Y, Q = \u.rs.qk_valid [2]).
+Adding EN signal on $auto$ff.cc:266:slice$1841 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1565_Y, Q = \u.rs.qk_valid [3]).
+Adding SRST signal on $flatten\u.\rs.$procdff$1741 ($dff) from module v2age0_cone_ready (D = { $flatten\u.\rs.$procmux$1555_Y $flatten\u.\rs.$procmux$1370_Y $flatten\u.\rs.$procmux$1391_Y $flatten\u.\rs.$procmux$1412_Y }, Q = \u.rs.qj_valid, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1854 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1412_Y, Q = \u.rs.qj_valid [0]).
+Adding EN signal on $auto$ff.cc:266:slice$1854 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1391_Y, Q = \u.rs.qj_valid [1]).
+Adding EN signal on $auto$ff.cc:266:slice$1854 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1370_Y, Q = \u.rs.qj_valid [2]).
+Adding EN signal on $auto$ff.cc:266:slice$1854 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1555_Y, Q = \u.rs.qj_valid [3]).
+Adding SRST signal on $flatten\u.\rs.$procdff$1740 ($dff) from module v2age0_cone_ready (D = { $flatten\u.\rs.$procmux$1349_Y $flatten\u.\rs.$procmux$1356_Y $flatten\u.\rs.$procmux$1377_Y $flatten\u.\rs.$procmux$1398_Y }, Q = \u.rs.busy, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1867 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1398_Y, Q = \u.rs.busy [0]).
+Adding EN signal on $auto$ff.cc:266:slice$1867 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1377_Y, Q = \u.rs.busy [1]).
+Adding EN signal on $auto$ff.cc:266:slice$1867 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1356_Y, Q = \u.rs.busy [2]).
+Adding EN signal on $auto$ff.cc:266:slice$1867 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rs.$procmux$1349_Y, Q = \u.rs.busy [3]).
+Adding SRST signal on $flatten\u.\rob.$procdff$1691 ($dff) from module v2age0_cone_ready (D = $flatten\u.\rob.$procmux$1039_Y, Q = \u.rob.tail, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1880 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:86$325_Y, Q = \u.rob.tail).
+Adding SRST signal on $flatten\u.\rob.$procdff$1690 ($dff) from module v2age0_cone_ready (D = $flatten\u.\rob.$procmux$1045_Y, Q = \u.rob.head, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1882 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:80$295_Y, Q = \u.rob.head).
+Adding SRST signal on $flatten\u.\rob.$procdff$1689 ($dff) from module v2age0_cone_ready (D = $flatten\u.\rob.$4$lookahead\ready$204[7:0]$305, Q = \u.rob.ready, rval = 8'00000000).
+Adding SRST signal on $flatten\u.\rob.$procdff$1688 ($dff) from module v2age0_cone_ready (D = $flatten\u.\rob.$3$lookahead\busy$205[7:0]$306, Q = \u.rob.busy, rval = 8'00000000).
+Adding SRST signal on $flatten\u.\rat_unit.$procdff$1726 ($dff) from module v2age0_cone_ready (D = $flatten\u.\rat_unit.$3$lookahead\mapping_valid$57[31:0]$94, Q = \u.rat_unit.mapping_valid, rval = 0).
+Adding SRST signal on $flatten\u.\execution.$procdff$1776 ($dff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1637_Y, Q = \u.execution.cycle_count, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$1887 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1637_Y, Q = \u.execution.cycle_count).
+Adding SRST signal on $flatten\u.\execution.$procdff$1775 ($dff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1642_Y, Q = \u.execution.rob_tag_reg, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$1891 ($sdff) from module v2age0_cone_ready (D = \u.execution.issue_rob_tag, Q = \u.execution.rob_tag_reg).
+Adding SRST signal on $flatten\u.\execution.$procdff$1771 ($dff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1664_Y, Q = \u.execution.busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1893 ($sdff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1664_Y, Q = \u.execution.busy).
+Adding SRST signal on $flatten\u.\execution.$procdff$1770 ($dff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1669_Y, Q = \u.execution.result_tag, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$1897 ($sdff) from module v2age0_cone_ready (D = \u.execution.rob_tag_reg, Q = \u.execution.result_tag).
+Adding SRST signal on $flatten\u.\execution.$procdff$1768 ($dff) from module v2age0_cone_ready (D = $flatten\u.\execution.$procmux$1630_Y, Q = \u.execution.result_enable, rval = 1'0).
+
+11.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 50 unused cells and 41 unused wires.
+<suppressed ~51 debug messages>
+
+11.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~14 debug messages>
+
+11.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+11.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+11.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+11.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+11.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.9.23. Finished OPT passes. (There is nothing left to do.)
+
+11.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell v2age0_cone_ready.$flatten\u.\execution.$eq$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:37$489 ($eq).
+Removed top 1 bits (of 2) from port B of cell v2age0_cone_ready.$flatten\u.\execution.$sub$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:54$496 ($sub).
+Removed top 28 bits (of 32) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261 ($neg).
+Converting cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261 ($neg).
+Removed top 28 bits (of 32) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278 ($neg).
+Converting cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278 ($neg).
+Removed top 3 bits (of 4) from port B of cell v2age0_cone_ready.$flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:80$295 ($add).
+Removed top 28 bits (of 32) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308 ($neg).
+Converting cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell v2age0_cone_ready.$flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308 ($neg).
+Removed top 3 bits (of 4) from port B of cell v2age0_cone_ready.$flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:86$325 ($add).
+Removed top 26 bits (of 32) from port A of cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83 ($neg).
+Converting cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83 ($neg).
+Removed top 26 bits (of 32) from port A of cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96 ($neg).
+Converting cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell v2age0_cone_ready.$flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96 ($neg).
+
+11.11. Executing PEEPOPT pass (run peephole optimizers).
+
+11.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module v2age0_cone_ready:
+  creating $macc model for $flatten\u.\execution.$sub$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:54$496 ($sub).
+  creating $macc model for $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83 ($neg).
+  creating $macc model for $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96 ($neg).
+  creating $macc model for $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:80$295 ($add).
+  creating $macc model for $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:86$325 ($add).
+  creating $macc model for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261 ($neg).
+  creating $macc model for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278 ($neg).
+  creating $macc model for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308 ($neg).
+  creating $alu model for $macc $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308.
+  creating $alu model for $macc $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278.
+  creating $alu model for $macc $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261.
+  creating $alu model for $macc $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:86$325.
+  creating $alu model for $macc $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:80$295.
+  creating $alu model for $macc $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96.
+  creating $alu model for $macc $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83.
+  creating $alu model for $macc $flatten\u.\execution.$sub$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:54$496.
+  creating $alu cell for $flatten\u.\execution.$sub$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/execution_unit_v2.sv:54$496: $auto$alumacc.cc:485:replace_alu$1900
+  creating $alu cell for $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$83: $auto$alumacc.cc:485:replace_alu$1903
+  creating $alu cell for $flatten\u.\rat_unit.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/rat_v2.sv:0$96: $auto$alumacc.cc:485:replace_alu$1906
+  creating $alu cell for $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:80$295: $auto$alumacc.cc:485:replace_alu$1909
+  creating $alu cell for $flatten\u.\rob.$add$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:86$325: $auto$alumacc.cc:485:replace_alu$1912
+  creating $alu cell for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$261: $auto$alumacc.cc:485:replace_alu$1915
+  creating $alu cell for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$278: $auto$alumacc.cc:485:replace_alu$1918
+  creating $alu cell for $flatten\u.\rob.$neg$/mnt/project-files/OoO-Execution-Engine/final_v2/rtl/reorder_buffer_v2.sv:0$308: $auto$alumacc.cc:485:replace_alu$1921
+  created 8 $alu and 0 $macc cells.
+
+11.14. Executing SHARE pass (SAT-based resource sharing).
+
+11.15. Executing OPT pass (performing simple optimizations).
+
+11.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+11.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.15.9. Finished OPT passes. (There is nothing left to do.)
+
+11.16. Executing MEMORY pass.
+
+11.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+11.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+11.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing v2age0_cone_ready.u.rat_unit.mapping_tag write port 0.
+  Analyzing v2age0_cone_ready.u.rob.dest write port 0.
+
+11.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+11.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u.rat_unit.mapping_tag'[0] in module `\v2age0_cone_ready': no output FF found.
+Checking read port `\u.rat_unit.mapping_tag'[1] in module `\v2age0_cone_ready': no output FF found.
+Checking read port `\u.rat_unit.mapping_tag'[2] in module `\v2age0_cone_ready': no output FF found.
+Checking read port `\u.rob.dest'[0] in module `\v2age0_cone_ready': no output FF found.
+Checking read port address `\u.rat_unit.mapping_tag'[0] in module `\v2age0_cone_ready': no address FF found.
+Checking read port address `\u.rat_unit.mapping_tag'[1] in module `\v2age0_cone_ready': no address FF found.
+Checking read port address `\u.rat_unit.mapping_tag'[2] in module `\v2age0_cone_ready': no address FF found.
+Checking read port address `\u.rob.dest'[0] in module `\v2age0_cone_ready': merged address FF to cell.
+
+11.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory v2age0_cone_ready.u.rat_unit.mapping_tag by address:
+
+11.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+11.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.18. Executing OPT pass (performing simple optimizations).
+
+11.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~51 debug messages>
+
+11.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 0 unused cells and 39 unused wires.
+<suppressed ~1 debug messages>
+
+11.18.5. Finished fast OPT passes.
+
+11.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u.rat_unit.mapping_tag in module \v2age0_cone_ready:
+  created 32 $dff cells and 0 static cells of width 3.
+  read interface: 0 $dff and 93 $mux cells.
+  write interface: 32 write mux blocks.
+Mapping memory \u.rob.dest in module \v2age0_cone_ready:
+  created 8 $dff cells and 0 static cells of width 5.
+Extracted addr FF from read port 0 of v2age0_cone_ready.u.rob.dest: $\u.rob.dest$rdreg[0]
+  read interface: 1 $dff and 7 $mux cells.
+  write interface: 8 write mux blocks.
+
+11.20. Executing OPT pass (performing simple optimizations).
+
+11.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~24 debug messages>
+
+11.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+11.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.20.6. Executing OPT_SHARE pass.
+
+11.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\u.rob.dest$rdreg[0] ($dff) from module v2age0_cone_ready (D = $auto$rtlil.cc:2498:Mux$1933, Q = $\u.rob.dest$rdreg[0]$q, rval = 3'000).
+
+11.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 1 unused cells and 153 unused wires.
+<suppressed ~2 debug messages>
+
+11.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+11.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.20.14. Executing OPT_SHARE pass.
+
+11.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\u.rob.dest[7]$2537 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[7]).
+Adding EN signal on $memory\u.rob.dest[6]$2535 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[6]).
+Adding EN signal on $memory\u.rob.dest[5]$2533 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[5]).
+Adding EN signal on $memory\u.rob.dest[4]$2531 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[4]).
+Adding EN signal on $memory\u.rob.dest[3]$2529 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[3]).
+Adding EN signal on $memory\u.rob.dest[2]$2527 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[2]).
+Adding EN signal on $memory\u.rob.dest[1]$2525 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[1]).
+Adding EN signal on $memory\u.rob.dest[0]$2523 ($dff) from module v2age0_cone_ready (D = \instr_dest, Q = \u.rob.dest[0]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[9]$1954 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[9]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[8]$1952 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[8]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[7]$1950 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[7]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[6]$1948 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[6]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[5]$1946 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[5]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[4]$1944 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[4]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[3]$1942 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[3]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[31]$1998 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[31]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[30]$1996 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[30]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[2]$1940 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[2]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[29]$1994 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[29]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[28]$1992 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[28]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[27]$1990 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[27]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[26]$1988 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[26]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[25]$1986 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[25]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[24]$1984 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[24]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[23]$1982 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[23]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[22]$1980 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[22]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[21]$1978 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[21]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[20]$1976 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[20]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[1]$1938 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[1]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[19]$1974 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[19]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[18]$1972 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[18]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[17]$1970 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[17]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[16]$1968 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[16]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[15]$1966 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[15]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[14]$1964 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[14]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[13]$1962 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[13]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[12]$1960 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[12]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[11]$1958 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[11]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[10]$1956 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[10]).
+Adding EN signal on $memory\u.rat_unit.mapping_tag[0]$1936 ($dff) from module v2age0_cone_ready (D = \u.rob.tail [2:0], Q = \u.rat_unit.mapping_tag[0]).
+
+11.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 40 unused cells and 40 unused wires.
+<suppressed ~41 debug messages>
+
+11.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \v2age0_cone_ready..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+11.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \v2age0_cone_ready.
+Performed a total of 0 changes.
+
+11.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+Removed a total of 0 cells.
+
+11.20.22. Executing OPT_SHARE pass.
+
+11.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+
+11.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+
+11.20.26. Finished OPT passes. (There is nothing left to do.)
+
+11.21. Executing TECHMAP pass (map to technology primitives).
+
+11.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+11.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$4eac0916efc6934b7d342922aa55c83fed7decb2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:ee5af906ae0d3d414c6a0471604c553ef70c8e09$paramod$92adee9538f2381d8e5006822c900eb986d754e8\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$117a422dd91271f31dcbd629d7b52dc0eb1e49ab\_90_alu for cells of type $alu.
+Using template $paramod$constmap:53f81d327ce76cbf6a8a98434119a90a4847620f$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:fef2dea0d08d3b0491c1bdccaa8a1b8243d36a83$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx'.
+
+11.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:fef2dea0d08d3b0491c1bdccaa8a1b8243d36a83$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3754.
+    dead port 2/2 on $mux $procmux$3748.
+    dead port 2/2 on $mux $procmux$3742.
+    dead port 2/2 on $mux $procmux$3736.
+Removed 4 multiplexer ports.
+<suppressed ~890 debug messages>
+
+11.21.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:fef2dea0d08d3b0491c1bdccaa8a1b8243d36a83$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx.
+<suppressed ~35 debug messages>
+Removed 53 unused cells and 69 unused wires.
+Using template $paramod$constmap:fef2dea0d08d3b0491c1bdccaa8a1b8243d36a83$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$constmap:e2101c44e3f83a0dc2da774cd1fdd19ff2da5f4f$paramod$e194a9e890de0a7be18db8bd15a1479dea055e42\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:8b5526cab1f2b19f85f01c2b4addda1fa6ba4026$paramod$45075c6dde6592206af20e16b50fd7efb3e9b318\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:6cf62ab737bf2028505a381f0b2192ef978e2755$paramod$45075c6dde6592206af20e16b50fd7efb3e9b318\_90_shift_shiftx'.
+
+11.21.33. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:6cf62ab737bf2028505a381f0b2192ef978e2755$paramod$45075c6dde6592206af20e16b50fd7efb3e9b318\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$4197.
+    dead port 2/2 on $mux $procmux$4191.
+    dead port 2/2 on $mux $procmux$4185.
+    dead port 2/2 on $mux $procmux$4179.
+    dead port 2/2 on $mux $procmux$4173.
+    dead port 2/2 on $mux $procmux$4167.
+Removed 6 multiplexer ports.
+<suppressed ~454 debug messages>
+
+11.21.34. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:6cf62ab737bf2028505a381f0b2192ef978e2755$paramod$45075c6dde6592206af20e16b50fd7efb3e9b318\_90_shift_shiftx.
+<suppressed ~35 debug messages>
+Removed 49 unused cells and 69 unused wires.
+Using template $paramod$constmap:6cf62ab737bf2028505a381f0b2192ef978e2755$paramod$45075c6dde6592206af20e16b50fd7efb3e9b318\_90_shift_shiftx for cells of type $shift.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1511 debug messages>
+
+11.22. Executing OPT pass (performing simple optimizations).
+
+11.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~3354 debug messages>
+
+11.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+<suppressed ~903 debug messages>
+Removed a total of 301 cells.
+
+11.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 595 unused cells and 1336 unused wires.
+<suppressed ~596 debug messages>
+
+11.22.5. Finished fast OPT passes.
+
+11.23. Executing ABC pass (technology mapping using ABC).
+
+11.23.1. Extracting gate netlist of module `\v2age0_cone_ready' to `<abc-temp-dir>/input.blif'..
+Extracted 1617 gates and 1887 wires to a netlist network with 268 inputs and 145 outputs.
+
+11.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+11.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               NOR cells:       14
+ABC RESULTS:              NAND cells:       19
+ABC RESULTS:             ORNOT cells:       49
+ABC RESULTS:               NOT cells:      180
+ABC RESULTS:               MUX cells:      556
+ABC RESULTS:                OR cells:      305
+ABC RESULTS:               AND cells:       19
+ABC RESULTS:            ANDNOT cells:      242
+ABC RESULTS:               XOR cells:       53
+ABC RESULTS:        internal signals:     1474
+ABC RESULTS:           input signals:      268
+ABC RESULTS:          output signals:      145
+Removing temp directory.
+
+11.24. Executing OPT pass (performing simple optimizations).
+
+11.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module v2age0_cone_ready.
+<suppressed ~261 debug messages>
+
+11.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\v2age0_cone_ready'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+11.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 21 unused cells and 953 unused wires.
+<suppressed ~66 debug messages>
+
+11.24.5. Finished fast OPT passes.
+
+11.25. Executing HIERARCHY pass (managing design hierarchy).
+
+11.25.1. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+
+11.25.2. Analyzing design hierarchy..
+Top module:  \v2age0_cone_ready
+Removed 0 unused modules.
+
+11.26. Printing statistics.
+
+=== v2age0_cone_ready ===
+
+   Number of wires:               1547
+   Number of wire bits:           2023
+   Number of public wires:         144
+   Number of public wire bits:     606
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1670
+     $_ANDNOT_                     242
+     $_AND_                         19
+     $_DFFE_PP_                    172
+     $_MUX_                        556
+     $_NAND_                        19
+     $_NOR_                         14
+     $_NOT_                        159
+     $_ORNOT_                       47
+     $_OR_                         305
+     $_SDFFE_PP0N_                   8
+     $_SDFFE_PP0P_                  21
+     $_SDFF_PP0_                    52
+     $_XNOR_                         3
+     $_XOR_                         53
+
+11.27. Executing CHECK pass (checking for obvious problems).
+Checking module v2age0_cone_ready...
+Found and reported 0 problems.
+
+12. Executing CHECK pass (checking for obvious problems).
+Checking module v2age0_cone_ready...
+Found and reported 0 problems.
+
+13. Printing statistics.
+
+=== v2age0_cone_ready ===
+
+   Number of wires:               1547
+   Number of wire bits:           2023
+   Number of public wires:         144
+   Number of public wire bits:     606
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1670
+     $_ANDNOT_                     242
+     $_AND_                         19
+     $_DFFE_PP_                    172
+     $_MUX_                        556
+     $_NAND_                        19
+     $_NOR_                         14
+     $_NOT_                        159
+     $_ORNOT_                       47
+     $_OR_                         305
+     $_SDFFE_PP0N_                   8
+     $_SDFFE_PP0P_                  21
+     $_SDFF_PP0_                    52
+     $_XNOR_                         3
+     $_XOR_                         53
+
+14. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+15. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+15.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\v2age0_cone_ready':
+  mapped 253 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+16. Executing ABC pass (technology mapping using ABC).
+
+16.1. Extracting gate netlist of module `\v2age0_cone_ready' to `<abc-temp-dir>/input.blif'..
+Extracted 1699 gates and 1971 wires to a netlist network with 271 inputs and 254 outputs.
+
+16.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /tmp/lib/sky130_hd_tt.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.07 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/tmp/lib/sky130_hd_tt.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.10 sec
+ABC: Memory =   19.85 MB. Time =     0.10 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + source /mnt/project-files/OoO-Execution-Engine/final_v2/constraints/abc_timing.script 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: WireLoad = "Small"  Gates =    856 (  9.0 %)   Cap =  6.3 ff (  3.1 %)   Area =     8946.08 ( 94.0 %)   Delay =  4061.48 ps  ( 18.1 %)               
+ABC: WireLoad = "none"  Gates =    856 (  9.0 %)   Cap =  6.1 ff ( 13.4 %)   Area =     8131.55 ( 72.2 %)   Delay =  2685.30 ps  ( 33.3 %)               
+ABC: Path  0 --      16 : 0    4 pi                        A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =   9.7 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     527 : 2    3 sky130_fd_sc_hd__nand2b_4 A =  13.76  Df = 132.5  -18.5 ps  S =  66.8 ps  Cin =  5.6 ff  Cout =  14.1 ff  Cmax = 521.9 ff  G =  239  
+ABC: Path  2 --     528 : 2    1 sky130_fd_sc_hd__and2_4   A =   8.76  Df = 286.6  -35.1 ps  S =  37.6 ps  Cin =  2.4 ff  Cout =   4.9 ff  Cmax = 539.3 ff  G =  194  
+ABC: Path  3 --     529 : 1    7 sky130_fd_sc_hd__buf_6    A =  11.26  Df = 401.1  -51.2 ps  S =  46.8 ps  Cin =  4.6 ff  Cout =  16.9 ff  Cmax = 785.5 ff  G =  347  
+ABC: Path  4 --     531 : 4    5 sky130_fd_sc_hd__or4b_4   A =  13.76  Df = 915.9 -424.4 ps  S = 111.3 ps  Cin =  2.2 ff  Cout =  18.0 ff  Cmax = 533.8 ff  G =  788  
+ABC: Path  5 --     541 : 4    4 sky130_fd_sc_hd__o31ai_4  A =  21.27  Df =1235.5 -372.4 ps  S = 251.8 ps  Cin =  8.6 ff  Cout =  13.3 ff  Cmax = 144.7 ff  G =  148  
+ABC: Path  6 --     542 : 4    1 sky130_fd_sc_hd__nor4_2   A =  12.51  Df =1468.6 -168.3 ps  S = 224.5 ps  Cin =  4.3 ff  Cout =   4.6 ff  Cmax =  64.1 ff  G =   99  
+ABC: Path  7 --     557 : 4    4 sky130_fd_sc_hd__nor4_2   A =  12.51  Df =1579.5  -21.9 ps  S = 290.1 ps  Cin =  4.3 ff  Cout =   7.8 ff  Cmax =  64.1 ff  G =  173  
+ABC: Path  8 --     559 : 2    1 sky130_fd_sc_hd__and2_1   A =   6.26  Df =1765.9  -41.8 ps  S =  68.7 ps  Cin =  1.5 ff  Cout =   4.9 ff  Cmax = 158.4 ff  G =  312  
+ABC: Path  9 --     560 : 1    8 sky130_fd_sc_hd__buf_6    A =  11.26  Df =1899.5  -41.5 ps  S =  78.9 ps  Cin =  4.6 ff  Cout =  34.2 ff  Cmax = 785.5 ff  G =  710  
+ABC: Path 10 --     778 : 2    4 sky130_fd_sc_hd__nand2_4  A =  11.26  Df =1957.0  -28.3 ps  S =  55.0 ps  Cin =  8.7 ff  Cout =  11.2 ff  Cmax = 530.1 ff  G =  121  
+ABC: Path 11 --     830 : 3    1 sky130_fd_sc_hd__or3_1    A =   6.26  Df =2270.1 -234.1 ps  S =  76.6 ps  Cin =  1.5 ff  Cout =   4.9 ff  Cmax = 167.6 ff  G =  301  
+ABC: Path 12 --     831 : 1    7 sky130_fd_sc_hd__buf_6    A =  11.26  Df =2410.9 -262.1 ps  S =  55.6 ps  Cin =  4.6 ff  Cout =  21.7 ff  Cmax = 785.5 ff  G =  455  
+ABC: Path 13 --     832 : 3    1 sky130_fd_sc_hd__mux2_1   A =  11.26  Df =2685.3 -366.0 ps  S =  37.1 ps  Cin =  2.3 ff  Cout =   0.0 ff  Cmax = 173.0 ff  G =    0  
+ABC: Start-point = pi15 (\u.execution.cycle_count [1]).  End-point = po69 ($auto$rtlil.cc:2609:MuxGate$11508).
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+16.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4b_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__buf_4 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      106
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       67
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or3_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_clkbufkapwr_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       74
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       42
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:      159
+ABC RESULTS:        internal signals:     1446
+ABC RESULTS:           input signals:      271
+ABC RESULTS:          output signals:      254
+Removing temp directory.
+
+17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \v2age0_cone_ready..
+Removed 0 unused cells and 2022 unused wires.
+<suppressed ~67 debug messages>
+
+18. Printing statistics.
+
+=== v2age0_cone_ready ===
+
+   Number of wires:                934
+   Number of wire bits:           1174
+   Number of public wires:          78
+   Number of public wire bits:     316
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1109
+     sky130_fd_sc_hd__a2111oi_0      1
+     sky130_fd_sc_hd__a2111oi_4      1
+     sky130_fd_sc_hd__a211oi_1       4
+     sky130_fd_sc_hd__a21o_1         2
+     sky130_fd_sc_hd__a21oi_1       74
+     sky130_fd_sc_hd__a221oi_1       8
+     sky130_fd_sc_hd__a222oi_1       3
+     sky130_fd_sc_hd__a22o_1         2
+     sky130_fd_sc_hd__a22oi_1        7
+     sky130_fd_sc_hd__a2bb2oi_1      1
+     sky130_fd_sc_hd__a311oi_1       2
+     sky130_fd_sc_hd__a31o_2         1
+     sky130_fd_sc_hd__a31oi_1        6
+     sky130_fd_sc_hd__a32oi_1        6
+     sky130_fd_sc_hd__a41oi_1        5
+     sky130_fd_sc_hd__and2_0         1
+     sky130_fd_sc_hd__and2_1         1
+     sky130_fd_sc_hd__and2_4         1
+     sky130_fd_sc_hd__and3_1        17
+     sky130_fd_sc_hd__and3b_1        2
+     sky130_fd_sc_hd__and4_1         2
+     sky130_fd_sc_hd__and4b_1        1
+     sky130_fd_sc_hd__buf_1          1
+     sky130_fd_sc_hd__buf_2         10
+     sky130_fd_sc_hd__buf_4          6
+     sky130_fd_sc_hd__buf_6          8
+     sky130_fd_sc_hd__clkbuf_1       8
+     sky130_fd_sc_hd__dfxtp_1      253
+     sky130_fd_sc_hd__inv_1         30
+     sky130_fd_sc_hd__inv_2          3
+     sky130_fd_sc_hd__lpflow_clkbufkapwr_1     11
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      9
+     sky130_fd_sc_hd__mux2_1        16
+     sky130_fd_sc_hd__mux2_2       159
+     sky130_fd_sc_hd__mux2i_1       67
+     sky130_fd_sc_hd__mux4_2       106
+     sky130_fd_sc_hd__nand2_1       51
+     sky130_fd_sc_hd__nand2_2        1
+     sky130_fd_sc_hd__nand2_4        1
+     sky130_fd_sc_hd__nand2b_1       9
+     sky130_fd_sc_hd__nand2b_4       1
+     sky130_fd_sc_hd__nand3_1       25
+     sky130_fd_sc_hd__nand3_2        1
+     sky130_fd_sc_hd__nand3b_1       2
+     sky130_fd_sc_hd__nand4_1        6
+     sky130_fd_sc_hd__nand4b_1       3
+     sky130_fd_sc_hd__nand4b_4       1
+     sky130_fd_sc_hd__nor2_1        42
+     sky130_fd_sc_hd__nor2_2         1
+     sky130_fd_sc_hd__nor2_4         1
+     sky130_fd_sc_hd__nor3_1        12
+     sky130_fd_sc_hd__nor3_2         1
+     sky130_fd_sc_hd__nor3b_1        4
+     sky130_fd_sc_hd__nor4_1         8
+     sky130_fd_sc_hd__nor4_2         3
+     sky130_fd_sc_hd__nor4b_1        5
+     sky130_fd_sc_hd__o211ai_1       2
+     sky130_fd_sc_hd__o21ai_0       11
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o22ai_1        8
+     sky130_fd_sc_hd__o31ai_1        3
+     sky130_fd_sc_hd__o31ai_4        1
+     sky130_fd_sc_hd__o32a_1         1
+     sky130_fd_sc_hd__o41ai_1       32
+     sky130_fd_sc_hd__or2_2          3
+     sky130_fd_sc_hd__or3_1          4
+     sky130_fd_sc_hd__or3_4          1
+     sky130_fd_sc_hd__or3b_2         1
+     sky130_fd_sc_hd__or4_1          1
+     sky130_fd_sc_hd__or4b_4         1
+     sky130_fd_sc_hd__xnor2_1       17
+     sky130_fd_sc_hd__xor2_1         9
+
+   Chip area for module '\v2age0_cone_ready': 13196.406400
+
+19. Executing Verilog backend.
+
+19.1. Executing BMUXMAP pass.
+
+19.2. Executing DEMUXMAP pass.
+Dumping module `\v2age0_cone_ready'.
+
+20. Executing ABC pass (technology mapping using ABC).
+
+20.1. Extracting gate netlist of module `\v2age0_cone_ready' to `<abc-temp-dir>/input.blif'..
+Extracted 1417 gates and 1685 wires to a netlist network with 268 inputs and 145 outputs.
+
+20.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+20.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      604
+ABC RESULTS:        internal signals:     1272
+ABC RESULTS:           input signals:      268
+ABC RESULTS:          output signals:      145
+Removing temp directory.
+
+21. Printing statistics.
+
+=== v2age0_cone_ready ===
+
+   Number of wires:               2420
+   Number of wire bits:           2896
+   Number of public wires:         144
+   Number of public wire bits:     606
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                853
+     $_DFFE_PP_                    172
+     $_SDFFE_PP0N_                   8
+     $_SDFFE_PP0P_                  21
+     $_SDFF_PP0_                    52
+     $lut                          600
+
+Warnings: 33 unique messages, 255 total
+End of script. Logfile hash: fd6cc0c295, CPU: user 1.32s system 0.03s, MEM: 48.22 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 54% 3x abc (1 sec), 10% 34x opt_expr (0 sec), ...

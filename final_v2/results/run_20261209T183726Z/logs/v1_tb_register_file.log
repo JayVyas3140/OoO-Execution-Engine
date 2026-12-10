@@ -1,0 +1,11 @@
+PASS: R1 = 100
+PASS: R2 = 200
+PASS: Dual read R1 = 100, R2 = 200
+PASS: R3 = 55
+PASS: R0 reads as zero
+PASS: R0 write ignored
+PASS: Register values preserved
+--------------------------------
+REGISTER FILE TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_register_file_opt.sv:235: $finish called at 48000 (1ps)

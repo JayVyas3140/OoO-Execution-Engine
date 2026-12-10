@@ -1,0 +1,12 @@
+PASS: RAT reset
+PASS: R1 mapped to ROB tag 3
+PASS: R2 mapped to ROB tag 5
+PASS: R1->3 and R2->5 exist simultaneously
+PASS: R1 remapped from ROB 3 to ROB 6
+PASS: Old ROB 3 commit did not clear newer ROB 6 mapping
+PASS: Current ROB 6 commit cleared R1 mapping
+PASS: R2 mapping remains intact
+--------------------------------
+RAT TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_rat_v2.sv:257: $finish called at 58000 (1ps)

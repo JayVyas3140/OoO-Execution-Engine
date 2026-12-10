@@ -1,0 +1,19 @@
+
+20. Printing statistics.
+
+=== ooo_core_opt ===
+
+   Number of wires:              12769
+   Number of wire bits:          15406
+   Number of public wires:         229
+   Number of public wire bits:    2852
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5643
+     $_DFFE_PP_                   1720
+     $_SDFFE_PP0N_                   8
+     $_SDFFE_PP0P_                 120
+     $_SDFF_PP0_                    52
+     $lut                         3743
+

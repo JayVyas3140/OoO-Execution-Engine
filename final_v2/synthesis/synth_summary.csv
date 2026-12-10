@@ -1,0 +1,13 @@
+impl,scope,generic_cells,generic_ff,generic_mux,generic_other_gates,tech_cells,tech_seq,tech_comb,tech_mux_cells,area_um2,lut4,abc_delay_ps,start,end
+base,full,10150,1932,5519,2699,10200,1932,8268,1025,95654.24,4069,10174.25,pi79 (\execution.vj_reg [1]),po897 ($auto$rtlil.cc:2609:MuxGate$28968)
+base,cone_ready,1840,285,518,1037,1647,285,1362,149,15641.2512,743,3346.44,pi114 (\u.rob.ready[0]),po10 ($abc$8396$memory\u.rat_unit.mapping_valid$wrmux[22][3][0]$y$4457)
+base,cone_commit,10132,1932,5521,2679,9682,1932,7750,1148,95520.3616,4127,10149.64,pi65 (\u.execution.vk_reg [1]),po1863 ($auto$rtlil.cc:2609:MuxGate$31185)
+v1,full,8933,1900,3981,3052,9671,1900,7771,1441,93961.3664,3743,6087.97,pi53 (\execution.opcode_reg [2]),po182 ($auto$rtlil.cc:2609:MuxGate$26155)
+v1,cone_ready,1713,253,556,904,1277,253,1024,267,13401.6032,647,2754.78,pi7 (\u.rob.head [0]),po207 ($auto$rtlil.cc:2609:MuxGate$11262)
+v1,cone_commit,8917,1900,3981,3036,9483,1900,7583,1595,94603.232,3749,5852.66,pi69 (\u.execution.opcode_reg [2]),po1831 ($auto$rtlil.cc:2609:MuxGate$29315)
+v2,full,10166,1944,4018,4204,9857,1944,7913,1447,95489.0816,3831,6296.34,pi114 (\execution.vj_reg [1]),po425 ($auto$rtlil.cc:2609:MuxGate$29831)
+v2,cone_ready,1713,265,556,892,1205,265,940,346,13709.3984,618,2524.74,pi181 ($\u.rob.dest$rdreg[0]$q [0]),po218 ($auto$rtlil.cc:2609:MuxGate$11897)
+v2,cone_commit,10212,1944,4049,4219,9937,1944,7993,1456,96105.9232,3902,5823.64,pi71 (\u.execution.opcode_reg [2]),po1637 ($auto$rtlil.cc:2609:MuxGate$32583)
+v2age0,full,10125,1932,4018,4175,9808,1932,7876,1508,95397.744,3817,6275.89,pi75 (\execution.vj_reg [1]),po1239 ($auto$rtlil.cc:2609:MuxGate$31340)
+v2age0,cone_ready,1670,253,556,861,1109,253,856,348,13196.4064,600,2685.3,pi15 (\u.execution.cycle_count [1]),po69 ($auto$rtlil.cc:2609:MuxGate$11508)
+v2age0,cone_commit,10170,1932,4049,4189,9767,1932,7835,1708,96447.5008,3868,5823.51,pi72 (\u.execution.opcode_reg [0]),po1880 ($auto$rtlil.cc:2609:MuxGate$33015)
