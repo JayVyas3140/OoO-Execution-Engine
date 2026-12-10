@@ -27,7 +27,7 @@ python3 scripts/compare_baseline.py <your OoO-Execution-Engine.zip or folder>   
 Manual compile/run of the core regression:
 ```
 iverilog -g2012 -DIMPL_V2 -s tb_final_core -o v2.vvp rtl/*.sv tb/tb_final_core.sv && vvp -n v2.vvp
-#   -DIMPL_BASE ../rtl/*.sv   -DIMPL_V1 ../optimized_v1/rtl/*.sv   -DAGE0 selects the fixed-priority RS
+#   -DIMPL_BASE ../optimization_baseline/rtl/*.sv   -DIMPL_V1 ../optimized_v1/rtl/*.sv   -DAGE0 selects the fixed-priority RS
 ```
 Pass criteria: `TB_RESULT: PASS`, no `ERROR`/`FAIL` line, `$finish` reached. Seeds are constants in the testbench.
 

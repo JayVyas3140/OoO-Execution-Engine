@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Classify differences between the project's baseline (../rtl, ../tb) and another copy of the original project
+"""Classify differences between the project baseline (../../optimization_baseline/{rtl,tb}) and another copy of the original project
 (a directory or a .zip), file by file. Never modifies anything. Usage:
-    python3 scripts/compare_baseline.py <dir-or-zip> [--baseline <project dir>]
+    python3 scripts/compare_baseline.py <dir-or-zip> [--baseline <dir containing rtl/ and tb/>]
 Levels: IDENTICAL(raw bytes) < LINE-ENDINGS only (CRLF/LF) < WHITESPACE only < COMMENTS only < FUNCTIONAL/OTHER."""
 import sys, os, re, io, zipfile, hashlib
 args = sys.argv[1:]
-base = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+base = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "optimization_baseline"))
 if "--baseline" in args:
     i = args.index("--baseline"); base = os.path.abspath(args[i + 1]); del args[i:i + 2]
 src = args[0]

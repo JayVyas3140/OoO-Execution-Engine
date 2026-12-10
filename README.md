@@ -12,7 +12,7 @@ and in-order retirement, developed in three stages:
 > **Baseline note.** The root `rtl/` and `tb/` files are a different (earlier) revision from the exact baseline the
 > optimizations were measured against. The root files are preserved unchanged; the exact baseline is in
 > [`optimization_baseline/`](optimization_baseline/) together with a file-by-file description of the differences.
-> All comparison figures below refer to that baseline.
+> All comparison figures below refer to that baseline, and all optimized_v1/final_v2 scripts use it automatically.
 
 This is an educational execution engine, not a complete processor (see [Limitations](#known-limitations-and-future-work)).
 
@@ -201,20 +201,28 @@ synthesis (not bundled, see [`final_v2/constraints/README.md`](final_v2/constrai
 iverilog -g2012 -DIMPL_V2 -s tb_final_core -o v2.vvp rtl/*.sv tb/tb_final_core.sv && vvp -n v2.vvp
 ```
 
-**Full regression, mutation, formal and synthesis.** The scripts locate the original design at
-`<parent of final_v2>/rtl` and `/tb`. Because the root files differ from the optimization baseline, run them from a
-scratch tree that places the exact baseline there (also keeps run outputs out of the repository):
+**Full regression, mutation, formal and synthesis.** All scripts resolve paths from their own location, so they can
+be run from any directory of a fresh clone. The original design is taken from `optimization_baseline/` (the exact,
+hash-verified baseline; override with `OOO_BASELINE=/path/to/dir-with-rtl-and-tb`); optimized_v1 and final_v2 use
+their own RTL and testbenches. No files need to be copied or moved.
 
 ```bash
-REPRO=$(mktemp -d)
-cp -r optimization_baseline/rtl optimization_baseline/tb optimized_v1 final_v2 "$REPRO"/
-bash "$REPRO"/final_v2/scripts/run_regression.sh      # base, v1, v2, v2age0; exit code = number of failed tests
-bash "$REPRO"/final_v2/scripts/mutation_check.sh      # 10 injected bugs, all must be detected
-bash "$REPRO"/final_v2/formal/run_formal_sat.sh       # BMC + induction
-bash "$REPRO"/final_v2/formal/alu_equiv.sh            # ALU equivalence
-LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib bash "$REPRO"/final_v2/synthesis/run_synth.sh
-bash "$REPRO"/optimized_v1/scripts/run_regression.sh  # v1 regression
+git clone https://github.com/JayVyas3140/OoO-Execution-Engine.git && cd OoO-Execution-Engine
+bash final_v2/scripts/verify_baseline.sh             # 16 x OK against the recorded SHA-256 hashes
+bash final_v2/scripts/run_regression.sh              # base, v1, v2, v2age0; exit code = number of failed tests
+bash final_v2/scripts/run_regression.sh -i v2        # one design only
+bash final_v2/scripts/mutation_check.sh              # 10 injected bugs, all must be detected
+bash final_v2/formal/run_formal_sat.sh               # BMC + induction
+bash final_v2/formal/alu_equiv.sh                    # ALU equivalence: baseline == v1 == v2
+LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib bash final_v2/synthesis/run_synth.sh
+python3 final_v2/scripts/compare_baseline.py <dir-or-zip>   # compare baseline with another copy
+bash optimized_v1/scripts/run_regression.sh          # v1 regression
 ```
+
+Each final_v2 regression or mutation run writes a new timestamped directory under `final_v2/results/` (ignored by
+Git; only the canonical run is tracked). The optimized_v1 script rewrites its logs in `optimized_v1/results/`;
+use `git restore optimized_v1/results` to return to the recorded logs. Formal and synthesis scripts write into
+`final_v2/formal/build/` and `final_v2/synthesis/out/`, replacing the recorded logs of the same name.
 
 Windows (PowerShell) and ModelSim scripts are provided in `final_v2/scripts/` but have **not** been executed; see
 [`final_v2/README.md`](final_v2/README.md) for commands and constructs that older simulators may reject.

@@ -4,6 +4,7 @@
 # A surviving mutant = coverage hole. Usage: bash scripts/mutation_check.sh
 set -uo pipefail
 F="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; P="$(dirname "$F")"
+BL="${OOO_BASELINE:-$P/optimization_baseline}"  # exact optimization baseline (hash-verified); override with OOO_BASELINE
 M="$F/results/mutation_$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p "$M"; OUT="$M/mutation_results.tsv"
 printf "id\tdescription\tapplied\tresult\tdetected_by\n" > "$OUT"
 ONLY=${ONLY:-}
@@ -22,7 +23,7 @@ PY
     { timeout 300 vvp -n "$d/i.vvp" > "$d/i.log" 2>&1; grep -qE 'TB_RESULT: PASS' "$d/i.log" && ! grep -qE '^ERROR' "$d/i.log" || det="integrated"; } || det="compile"
   iverilog -g2012 -s tb_rs_age_v2 -o "$d/a.vvp" "$d"/*.sv "$F/tb/tb_rs_age_v2.sv" > /dev/null 2>&1 && { timeout 60 vvp -n "$d/a.vvp" 2>&1 | grep -q 'TB_RESULT: PASS' || det="$det rs_age"; }
   iverilog -g2012 -s tb_register_file_v2 -o "$d/r.vvp" "$d"/*.sv "$F/tb/tb_register_file_v2.sv" > /dev/null 2>&1 && { timeout 60 vvp -n "$d/r.vvp" 2>&1 | grep -q 'TB_RESULT: PASS' || det="$det regfile_unit"; }
-  if [ "$unit" != "-" ]; then m=${unit}; sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}_v2\2/; s/\btb_${m}\b/tb_${m}_v2/g" "$P/tb/tb_$m.sv" > "$M/${id}_tb_u.sv"
+  if [ "$unit" != "-" ]; then m=${unit}; sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}_v2\2/; s/\btb_${m}\b/tb_${m}_v2/g" "$BL/tb/tb_$m.sv" > "$M/${id}_tb_u.sv"
     iverilog -g2012 -s tb_${m}_v2 -o "$d/u.vvp" "$d"/*.sv "$M/${id}_tb_u.sv" > /dev/null 2>&1 && { timeout 60 vvp -n "$d/u.vvp" 2>&1 | grep -qE 'ERROR|FAIL' && det="$det unit_$m"; }; fi
   if [ "$ft" != "-" ]; then RTLDIR="$d" SUM="$d/f.tsv" bash "$F/formal/run_formal_sat.sh" "$ft" > /dev/null 2>&1; grep -q 'FAIL' "$d/f.tsv" 2>/dev/null && det="$det formal_$ft"; fi
   [ -n "$det" ] && r=KILLED || r=SURVIVED

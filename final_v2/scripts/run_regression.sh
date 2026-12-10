@@ -8,6 +8,7 @@
 #   random seeds 1..10 (programs) + 101..110 (register values), bench seeds 21..26, reset 40..44,60..64.
 set -uo pipefail
 F="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; P="$(dirname "$F")"
+BL="${OOO_BASELINE:-$P/optimization_baseline}"  # exact optimization baseline (hash-verified); override with OOO_BASELINE
 IMPLS="all"; TMO=300
 while getopts "i:t:" o; do case $o in i) IMPLS=$OPTARG;; t) TMO=$OPTARG;; *) exit 64;; esac; done
 [ "$IMPLS" = all ] && IMPLS="base v1 v2 v2age0"
@@ -16,7 +17,7 @@ SUM="$RUN/summary.tsv"; printf "impl\ttest\tstatus\tpass_checks\tfail_lines\tsec
 { echo "date_utc=$(date -u +%FT%TZ)"; iverilog -V 2>&1 | head -1; vvp -V 2>&1 | head -1; command -v yosys >/dev/null && yosys -V; uname -sr; } > "$RUN/tool_versions.txt"
 echo "$RUN" > "$F/results/latest_run.txt"
 MODS="alu rat reservation_station reorder_buffer issue_unit execution_unit"
-rtl_of() { case $1 in base) echo "$P/rtl/*.sv";; v1) echo "$P/optimized_v1/rtl/*.sv";; *) echo "${V2RTL:-$F/rtl}/*.sv";; esac; }
+rtl_of() { case $1 in base) echo "$BL/rtl/*.sv";; v1) echo "$P/optimized_v1/rtl/*.sv";; *) echo "${V2RTL:-$F/rtl}/*.sv";; esac; }
 suffix_of() { case $1 in base) echo "";; v1) echo "_opt";; *) echo "_v2";; esac; }
 declare -A BASEPASS
 FAILS=0
@@ -50,20 +51,20 @@ for impl in $IMPLS; do
   [ "$impl" = v2age0 ] && { run_one "$impl" rs_age_directed -DAGE0 -s tb_rs_age_v2 $RTL "$F/tb/tb_rs_age_v2.sv"; continue; }
   # unit testbenches: originals unchanged; per-impl adapted copies are generated in the run dir
   for m in $MODS; do
-    if [ "$impl" = base ]; then tb="$P/tb/tb_$m.sv"; top="tb_$m"
+    if [ "$impl" = base ]; then tb="$BL/tb/tb_$m.sv"; top="tb_$m"
     else tb="$RUN/tbgen/tb_${m}${s}.sv"; top="tb_${m}${s}"
-         sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}${s}\2/; s/\btb_${m}\b/${top}/g" "$P/tb/tb_$m.sv" > "$tb"; fi
+         sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}${s}\2/; s/\btb_${m}\b/${top}/g" "$BL/tb/tb_$m.sv" > "$tb"; fi
     run_one "$impl" "tb_$m" -s "$top" $RTL "$tb"
   done
-  if [ "$impl" = base ]; then run_one base tb_register_file -s tb_register_file $RTL "$P/tb/tb_register_file.sv"; run_one base tb_ooo_core -s tb_ooo_core $RTL "$P/tb/tb_ooo_core.sv"
+  if [ "$impl" = base ]; then run_one base tb_register_file -s tb_register_file $RTL "$BL/tb/tb_register_file.sv"; run_one base tb_ooo_core -s tb_ooo_core $RTL "$BL/tb/tb_ooo_core.sv"
   elif [ "$impl" = v1 ]; then
-    for m in register_file ooo_core; do sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}_opt\2/; s/\btb_${m}\b/tb_${m}_opt/g" "$P/tb/tb_$m.sv" > "$RUN/tbgen/tb_${m}_opt.sv"
+    for m in register_file ooo_core; do sed -E "s/^(\s*)${m}(\s+(dut|#))/\1${m}_opt\2/; s/\btb_${m}\b/tb_${m}_opt/g" "$BL/tb/tb_$m.sv" > "$RUN/tbgen/tb_${m}_opt.sv"
       run_one v1 "tb_$m" -s "tb_${m}_opt" $RTL "$RUN/tbgen/tb_${m}_opt.sv"; done
   else
-    python3 -I "$F/scripts/gen_ooo_core_tb_v2.py" "$P/tb/tb_ooo_core.sv" "$RUN/tbgen/tb_ooo_core_v2.sv" > /dev/null && run_one v2 tb_ooo_core -s tb_ooo_core_v2 $RTL "$RUN/tbgen/tb_ooo_core_v2.sv"
+    python3 -I "$F/scripts/gen_ooo_core_tb_v2.py" "$BL/tb/tb_ooo_core.sv" "$RUN/tbgen/tb_ooo_core_v2.sv" > /dev/null && run_one v2 tb_ooo_core -s tb_ooo_core_v2 $RTL "$RUN/tbgen/tb_ooo_core_v2.sv"
     run_one v2 tb_register_file_v2 -s tb_register_file_v2 $RTL "$F/tb/tb_register_file_v2.sv"
     run_one v2 rs_age_directed -s tb_rs_age_v2 $RTL "$F/tb/tb_rs_age_v2.sv"
-    run_one v2 obs_equiv -s tb_obs_equiv $P/rtl/*.sv "$F/baseline_synth/ooo_core_obs.sv" "$F/tb/tb_obs_equiv.sv"
+    run_one v2 obs_equiv -s tb_obs_equiv $BL/rtl/*.sv "$F/baseline_synth/ooo_core_obs.sv" "$F/tb/tb_obs_equiv.sv"
   fi
 done
 command -v python3 >/dev/null && python3 -I "$F/scripts/make_tables.py" "$RUN" > "$RUN/tables.md" 2>>"$RUN/logs/tables.err"

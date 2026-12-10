@@ -7,7 +7,7 @@ There are no immediates, branches or memory operations.
 
 **No functional bug was found in the original RTL.** Both versions pass the original testbenches and a new
 reference-model random regression. The changes below improve performance, observability, hardware and
-maintainability. Line numbers refer to the original files in `../rtl/`.
+maintainability. Line numbers refer to the original files in `../optimization_baseline/rtl/`.
 
 | # | Sev | Module (orig line) | Issue | Optimization | Expected or measured benefit | Verification status |
 |---|---|---|---|---|---|---|

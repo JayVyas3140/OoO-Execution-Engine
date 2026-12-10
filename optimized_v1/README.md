@@ -4,7 +4,7 @@
 optimized_v1/
 ├── rtl/        alu_opt, register_file_opt, rat_opt, reservation_station_opt,
 │               reorder_buffer_opt, issue_unit_opt, execution_unit_opt, ooo_core_opt (.sv)
-├── tb/         tb_<module>_opt.sv (generated from ../tb by the script)
+├── tb/         tb_<module>_opt.sv (generated from ../optimization_baseline/tb by the script)
 │               tb_new_core_random.sv (reference-model regression, runs on both cores)
 ├── scripts/    run_regression.sh
 ├── build/      compiled simulation images
@@ -42,7 +42,7 @@ vlib work
 vlog -sv rtl/*.sv tb/tb_ooo_core_opt.sv
 vsim -c work.tb_ooo_core_opt -do "run -all; quit"
 ```
-For the random test on the original core: `vlog -sv +define+BASELINE ../rtl/*.sv tb/tb_new_core_random.sv`.
+For the random test on the original core: `vlog -sv +define+BASELINE ../optimization_baseline/rtl/*.sv tb/tb_new_core_random.sv`.
 
 ## Integrity check of original files
 ```

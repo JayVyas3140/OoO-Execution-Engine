@@ -9,6 +9,7 @@ transcript
 build/
 !final_v2/formal/build/
 tbgen/
+optimized_v1/results/*.compile.log
 modelsim.ini
 vsim_stacktrace.vstf
 

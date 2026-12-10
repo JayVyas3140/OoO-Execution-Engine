@@ -3,11 +3,12 @@
 # Usage: LIB=/path/sky130_fd_sc_hd__tt_025C_1v80.lib bash synthesis/run_synth.sh
 set -uo pipefail
 F="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; P="$(dirname "$F")"; O="$F/synthesis/out"; mkdir -p "$O"
+BL="${OOO_BASELINE:-$P/optimization_baseline}"  # exact optimization baseline (hash-verified); override with OOO_BASELINE
 LIB=${LIB:?set LIB to the sky130 liberty file}; D=${D:-3000}
 DONT=""
 # name | top | files
 declare -A TOP=( [base]=ooo_core_obs [v1]=ooo_core_opt [v2]=ooo_core_v2 [v2age0]=ooo_core_v2 )
-declare -A FILES=( [base]="$P/rtl/*.sv $F/baseline_synth/ooo_core_obs.sv" [v1]="$P/optimized_v1/rtl/*.sv" [v2]="$F/rtl/*.sv" [v2age0]="$F/rtl/*.sv" )
+declare -A FILES=( [base]="$BL/rtl/*.sv $F/baseline_synth/ooo_core_obs.sv" [v1]="$P/optimized_v1/rtl/*.sv" [v2]="$F/rtl/*.sv" [v2age0]="$F/rtl/*.sv" )
 # cone wrappers: expose a single output so that only its fan-in cone is synthesized
 wrap() { # impl cone -> file
   local impl=$1 cone=$2 f="$O/${1}_cone_${2}.sv" top=${TOP[$1]}

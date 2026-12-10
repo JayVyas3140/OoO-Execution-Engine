@@ -33,12 +33,11 @@ All IPC, verification and synthesis figures in this repository refer to **this**
 
 ## Reproducing results
 
-The `optimized_v1` and `final_v2` scripts locate the original design as `<parent of final_v2>/rtl` and
-`<parent>/tb`. Run them from a scratch tree in which the baseline occupies those paths (the repository itself is
-not modified and run outputs stay out of Git):
+The `optimized_v1` and `final_v2` scripts use this directory as the original design automatically (resolved
+relative to each script, so they work from any working directory). Override with `OOO_BASELINE=<dir>` to test
+another copy that has `rtl/` and `tb/` subdirectories.
 
 ```bash
-REPRO=$(mktemp -d)
-cp -r optimization_baseline/rtl optimization_baseline/tb optimized_v1 final_v2 "$REPRO"/
-bash "$REPRO"/final_v2/scripts/run_regression.sh
+bash final_v2/scripts/verify_baseline.sh     # 16 x OK
+bash final_v2/scripts/run_regression.sh
 ```

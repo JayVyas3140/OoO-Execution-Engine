@@ -4,6 +4,7 @@
 param([int]$TimeoutSec = 300)
 $ErrorActionPreference = "Stop"
 $F = Split-Path -Parent $PSScriptRoot; $P = Split-Path -Parent $F
+$BL = if ($env:OOO_BASELINE) { $env:OOO_BASELINE } else { Join-Path $P "optimization_baseline" }  # exact optimization baseline
 $Run = Join-Path $F ("results\run_" + (Get-Date -Format "yyyyMMddTHHmmss")); New-Item -ItemType Directory -Force "$Run\logs","$Run\build" | Out-Null
 (iverilog -V 2>&1 | Select-Object -First 1) | Out-File "$Run\tool_versions.txt"
 $fails = 0; $rows = @()
@@ -24,7 +25,7 @@ function Run-One($impl, $test, $top, [string[]]$defs, [string[]]$files) {
   $script:rows += "$impl`t$test`t$st"
 }
 $sets = @{
-  base   = @{ files = @((Get-ChildItem "$P\rtl\*.sv").FullName); defs = @("-DIMPL_BASE") }
+  base   = @{ files = @((Get-ChildItem "$BL\rtl\*.sv").FullName); defs = @("-DIMPL_BASE") }
   v1     = @{ files = @((Get-ChildItem "$P\optimized_v1\rtl\*.sv").FullName); defs = @("-DIMPL_V1") }
   v2     = @{ files = @((Get-ChildItem "$F\rtl\*.sv").FullName); defs = @("-DIMPL_V2") }
   v2age0 = @{ files = @((Get-ChildItem "$F\rtl\*.sv").FullName); defs = @("-DIMPL_V2", "-DAGE0") }
