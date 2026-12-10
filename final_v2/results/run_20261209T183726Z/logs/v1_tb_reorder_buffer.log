@@ -1,0 +1,36 @@
+PASS: ROB reset
+PASS: First allocation received ROB tag 0
+PASS: ROB no longer empty
+PASS: Result written to ROB and oldest entry became ready
+PASS: ROB committed oldest entry
+PASS: Second allocation received ROB tag 1
+PASS: Third allocation received ROB tag 2
+PASS: Younger result waits for older ROB entry
+PASS: Older ROB entry committed before younger entry
+PASS: Younger ROB entry committed after older entry
+PASS: ROB empty after both commits
+PASS: Wrap allocation tag 3
+PASS: Wrap allocation tag 4
+PASS: Wrap allocation tag 5
+PASS: Wrap allocation tag 6
+PASS: Wrap allocation tag 7
+PASS: Wraparound commit tag 3
+PASS: Wraparound commit tag 4
+PASS: Wraparound commit tag 5
+PASS: Wraparound commit tag 6
+PASS: Wraparound commit tag 7
+PASS: ROB circular operation completed
+PASS: Full-test tag 0
+PASS: Full-test tag 1
+PASS: Full-test tag 2
+PASS: Full-test tag 3
+PASS: Full-test tag 4
+PASS: Full-test tag 5
+PASS: Full-test tag 6
+PASS: Full-test tag 7
+PASS: ROB full after eight allocations
+PASS: ROB correctly blocked allocation while full
+--------------------------------
+REORDER BUFFER TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_reorder_buffer_opt.sv:769: $finish called at 287000 (1ps)

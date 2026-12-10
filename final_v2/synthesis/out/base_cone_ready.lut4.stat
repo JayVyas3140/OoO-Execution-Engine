@@ -1,0 +1,19 @@
+
+22. Printing statistics.
+
+=== base_cone_ready ===
+
+   Number of wires:               2780
+   Number of wire bits:           3066
+   Number of public wires:         196
+   Number of public wire bits:     466
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1028
+     $_DFF_P_                       32
+     $_SDFFCE_PN0P_                136
+     $_SDFFE_PP0P_                  84
+     $_SDFF_PP0_                    33
+     $lut                          743
+

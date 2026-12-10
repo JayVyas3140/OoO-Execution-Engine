@@ -1,0 +1,53 @@
+IMPL=v2
+PASS directed_hazards: instr=15 cycles=49 IPC=0.306 CPI=3.267 stalls=17
+BENCH,v2,directed_hazards,15,49,17,45,238,144,0
+PASS random_seed1_dense8: instr=1000 cycles=3058 IPC=0.327 CPI=3.058 stalls=2035
+BENCH,v2,random_seed1_dense8,1000,3058,2035,3000,18253,12158,0
+PASS random_seed2_dense8: instr=1000 cycles=3068 IPC=0.326 CPI=3.068 stalls=2049
+BENCH,v2,random_seed2_dense8,1000,3068,2049,3000,18199,12210,0
+PASS random_seed3_dense8: instr=1000 cycles=3070 IPC=0.326 CPI=3.070 stalls=2053
+BENCH,v2,random_seed3_dense8,1000,3070,2053,3000,18172,12224,0
+PASS random_seed4_dense8: instr=1000 cycles=3060 IPC=0.327 CPI=3.060 stalls=2043
+BENCH,v2,random_seed4_dense8,1000,3060,2043,3000,18318,12178,0
+PASS random_seed5_dense8: instr=1000 cycles=3060 IPC=0.327 CPI=3.060 stalls=2041
+BENCH,v2,random_seed5_dense8,1000,3060,2041,3000,18246,12176,0
+PASS random_seed6_wide32: instr=1000 cycles=3006 IPC=0.333 CPI=3.006 stalls=1987
+BENCH,v2,random_seed6_wide32,1000,3006,1987,3000,17276,11966,0
+PASS random_seed7_wide32: instr=1000 cycles=3004 IPC=0.333 CPI=3.004 stalls=1987
+BENCH,v2,random_seed7_wide32,1000,3004,1987,3000,17269,11964,0
+PASS random_seed8_wide32: instr=1000 cycles=3004 IPC=0.333 CPI=3.004 stalls=1987
+BENCH,v2,random_seed8_wide32,1000,3004,1987,3000,17327,11964,0
+PASS random_seed9_wide32: instr=1000 cycles=3004 IPC=0.333 CPI=3.004 stalls=1987
+BENCH,v2,random_seed9_wide32,1000,3004,1987,3000,17220,11964,0
+PASS random_seed10_wide32: instr=1000 cycles=3004 IPC=0.333 CPI=3.004 stalls=1987
+BENCH,v2,random_seed10_wide32,1000,3004,1987,3000,17232,11964,0
+PASS independent_200: instr=200 cycles=604 IPC=0.331 CPI=3.020 stalls=387
+BENCH,v2,independent_200,200,604,387,600,3364,2364,0
+PASS serial_chain_200: instr=200 cycles=1002 IPC=0.200 CPI=5.010 stalls=777
+BENCH,v2,serial_chain_200,200,1002,777,600,4945,3945,0
+PASS mixed_dep_200: instr=200 cycles=606 IPC=0.330 CPI=3.030 stalls=387
+BENCH,v2,mixed_dep_200,200,606,387,600,3500,2366,0
+PASS random_dense_1000: instr=1000 cycles=3060 IPC=0.327 CPI=3.060 stalls=2043
+BENCH,v2,random_dense_1000,1000,3060,2043,3000,18034,12188,0
+PASS saturation_300: instr=300 cycles=904 IPC=0.332 CPI=3.013 stalls=587
+BENCH,v2,saturation_300,300,904,587,900,5064,3564,0
+PASS starve_adversary_65: instr=65 cycles=201 IPC=0.323 CPI=3.092 stalls=119
+BENCH,v2,starve_adversary_65,65,201,119,195,1078,753,0
+PASS alu_boundary: instr=1152 cycles=3460 IPC=0.333 CPI=3.003 stalls=2291
+BENCH,v2,alu_boundary,1152,3460,2291,3456,19548,13788,0
+PASS init_zero_after_reset: instr=4 cycles=16 IPC=0.250 CPI=4.000 stalls=0
+BENCH,v2,init_zero_after_reset,4,16,0,12,36,16,0
+PASS init_port_basic: instr=3 cycles=13 IPC=0.231 CPI=4.333 stalls=0
+BENCH,v2,init_port_basic,3,13,0,9,24,9,0
+PASS init_mid_stream_pre: instr=6 cycles=22 IPC=0.273 CPI=3.667 stalls=0
+BENCH,v2,init_mid_stream_pre,6,22,0,18,66,36,0
+PASS init_mid_stream_post: instr=2 cycles=10 IPC=0.200 CPI=5.000 stalls=0
+BENCH,v2,init_mid_stream_post,2,10,0,6,14,4,0
+PASS reset_reset_idle (target state hit=1)
+PASS reset_reset_exec (target state hit=1)
+PASS reset_reset_rs_full (target state hit=1)
+PASS reset_reset_rob_full (target state hit=1)
+PASS reset_reset_pending_deps (target state hit=1)
+COVERAGE,v2,rs_full_cycles=44296,rob_full_cycles=624,rs_full_issue_alloc=14476,rob_full_retire_alloc=39,eu_complete_accept=14222,cdb_and_alloc=22,rat_rename_commit_same_reg=354,commit_and_operand_read=473
+TB_RESULT: PASS
+/mnt/project-files/OoO-Execution-Engine/final_v2/tb/tb_final_core.sv:410: $finish called at 471060000 (1ps)

@@ -1,0 +1,11 @@
+PASS directed_corner: instr=25 cycles=85 IPC=0.294 CPI=3.400 input_stall_cycles=48
+PASS independent_64: instr=64 cycles=215 IPC=0.298 CPI=3.359 input_stall_cycles=135
+PASS dep_chain_64: instr=64 cycles=323 IPC=0.198 CPI=5.047 input_stall_cycles=233
+PASS random_seed1: instr=500 cycles=1589 IPC=0.315 CPI=3.178 input_stall_cycles=1069
+PASS random_seed2: instr=500 cycles=1584 IPC=0.316 CPI=3.168 input_stall_cycles=1064
+PASS random_seed3: instr=500 cycles=1604 IPC=0.312 CPI=3.208 input_stall_cycles=1084
+PASS random_seed4: instr=500 cycles=1591 IPC=0.314 CPI=3.182 input_stall_cycles=1073
+PASS random_seed5: instr=500 cycles=1576 IPC=0.317 CPI=3.152 input_stall_cycles=1060
+COVERAGE: rob_full_alloc=1221 rs_full_slot_reuse=1523 eu_back_to_back=2386
+PASS: ALL NEW CORE TESTS
+/mnt/project-files/OoO-Execution-Engine/optimized_v1/tb/tb_new_core_random.sv:151: $finish called at 85906000 (1ps)

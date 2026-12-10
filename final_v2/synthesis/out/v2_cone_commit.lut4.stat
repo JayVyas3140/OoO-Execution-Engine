@@ -1,0 +1,21 @@
+
+21. Printing statistics.
+
+=== v2_cone_commit ===
+
+   Number of wires:              14239
+   Number of wire bits:          17197
+   Number of public wires:         253
+   Number of public wire bits:    3197
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5846
+     $_DFFE_PP_                   1720
+     $_SDFFCE_PP0P_                  6
+     $_SDFFCE_PP1P_                  6
+     $_SDFFE_PP0N_                   8
+     $_SDFFE_PP0P_                 152
+     $_SDFF_PP0_                    52
+     $lut                         3902
+

@@ -1,0 +1,3 @@
+ABC: WireLoad = "Small"  Gates =   1362 ( 14.3 %)   Cap =  6.1 ff (  2.6 %)   Area =    10505.08 ( 95.2 %)   Delay =  3873.80 ps  ( 14.8 %)               
+ABC: WireLoad = "none"  Gates =   1362 ( 14.3 %)   Cap =  6.2 ff ( 10.2 %)   Area =     9935.78 ( 78.7 %)   Delay =  3346.44 ps  ( 19.6 %)               
+ABC: Start-point = pi114 (\u.rob.ready[0]).  End-point = po10 ($abc$8396$memory\u.rat_unit.mapping_valid$wrmux[22][3][0]$y$4457).

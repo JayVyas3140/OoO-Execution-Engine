@@ -1,0 +1,9 @@
+PASS: Issue disabled correctly
+PASS: ADD instruction passed correctly
+PASS: SUB instruction passed correctly
+PASS: Operand and ROB tag propagation correct
+PASS: Issue disabled correctly
+--------------------------------
+ISSUE UNIT TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/tb/tb_issue_unit.sv:171: $finish called at 5000 (1ps)

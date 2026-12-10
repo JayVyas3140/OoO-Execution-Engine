@@ -1,0 +1,8 @@
+target	scope	bmc_depth	induction_maxsteps	result	seconds
+rob	ROB (CDB env assumed)	30	25	BMC-PASS(depth 30) | PROVEN(induction length 2)	66
+rat	RAT	30	6	BMC-PASS(depth 30) | PROVEN(induction length 2)	25
+rs	RS oldest-first	30	20	BMC-PASS(depth 30) | PROVEN(induction length 2)	2
+rs_age0	RS fixed-priority	30	20	BMC-PASS(depth 30) | PROVEN(induction length 2)	1
+eu	Execution unit	30	15	BMC-PASS(depth 30) | PROVEN(induction length 3)	6
+rf	Register file	20	6	BMC-PASS(depth 20) | PROVEN(induction length 1)	9
+core	Top level (flattened, all props asserted)	12	0	BMC-PASS(depth 12) | induction not attempted (bounded only; depth 16 timed out >280 s)	39

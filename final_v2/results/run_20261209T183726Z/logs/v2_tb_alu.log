@@ -1,0 +1,15 @@
+PASS: ADD
+PASS: SUB
+PASS: AND
+PASS: OR
+PASS: XOR
+PASS: SLL
+PASS: SRL
+PASS: SLT (A < B)
+PASS: SLT (A >= B)
+PASS: ENABLE
+PASS: ROB TAG
+--------------------------------
+ALU TESTBENCH COMPLETE
+--------------------------------
+/mnt/project-files/OoO-Execution-Engine/final_v2/results/run_20261209T183726Z/tbgen/tb_alu_v2.sv:240: $finish called at 120000 (1ps)
