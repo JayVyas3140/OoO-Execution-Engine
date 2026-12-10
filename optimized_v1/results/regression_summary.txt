@@ -1,0 +1,21 @@
+== baseline (original RTL + original TB) ==
+base_alu                           PASS=11   FAIL=0
+base_register_file                 PASS=7    FAIL=0
+base_rat                           PASS=8    FAIL=0
+base_reservation_station           PASS=16   FAIL=0
+base_reorder_buffer                PASS=32   FAIL=0
+base_issue_unit                    PASS=5    FAIL=0
+base_execution_unit                PASS=18   FAIL=0
+base_ooo_core                      PASS=52   FAIL=0
+== optimized (_opt RTL + adapted TB) ==
+opt_alu                            PASS=11   FAIL=0
+opt_register_file                  PASS=7    FAIL=0
+opt_rat                            PASS=8    FAIL=0
+opt_reservation_station            PASS=16   FAIL=0
+opt_reorder_buffer                 PASS=32   FAIL=0
+opt_issue_unit                     PASS=5    FAIL=0
+opt_execution_unit                 PASS=18   FAIL=0
+opt_ooo_core                       PASS=52   FAIL=0
+== new targeted / random tests ==
+opt_tb_new_core_random             PASS=9    FAIL=0
+base_tb_new_core_random            PASS=9    FAIL=0
